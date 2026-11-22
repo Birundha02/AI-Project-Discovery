@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Student Login | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="project-submit-page">
+
+    <!-- PAGE HEADER -->
+    <section class="submit-hero">
+
+        <div>
+            <div class="results-eyebrow">
+                ✦ STUDENT ACCESS
+            </div>
+
+            <h1>
+                Student <span>Sign In</span>
+            </h1>
+
+            <p>
+                Access your personal project discovery dashboard, review saved
+                similarity analyses, and track your proposal uniqueness.
+            </p>
+        </div>
+
+        <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">
+            Create an Account →
+        </a>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="submit-layout">
+
+        <!-- LOGIN FORM CARD -->
+        <section class="project-form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+                    🔐
+                </div>
+
+                <div>
+                    <span class="small-eyebrow">
+                        AUTHENTICATION
+                    </span>
+
+                    <h2>
+                        Welcome Back
+                    </h2>
+
+                    <p>
+                        Sign in with your registered student email address and password.
+                    </p>
+                </div>
+
+            </div>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    ⚠️ {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <input type="hidden" name="next" value="{{ next or '' }}">
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Student Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. student@university.edu"
+                        value="{{ email or '' }}"
+                        required
+                        autocomplete="email"
+                    >
+
+                    <small class="field-help">
+                        The email address you registered with.
+                    </small>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <small class="field-help">
+                        Your account password is encrypted and securely verified.
+                    </small>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="form-submit-row">
+
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        ✦ Sign In
+                    </button>
+
+                </div>
+
+                <div style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 0.95rem;">
+                    Don't have an account yet?
+                    <a href="{{ url_for('auth.register') }}" style="color: var(--primary); font-weight: 600; text-decoration: underline;">
+                        Register as a Student
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="submission-info">
+
+            <div class="submit-info-card">
+
+                <div class="info-card-icon">
+                    🎓
+                </div>
+
+                <span class="small-eyebrow">
+                    STUDENT BENEFITS
+                </span>
+
+                <h2>
+                    Why Sign In?
+                </h2>
+
+                <div class="process-list">
+
+                    <div class="process-item">
+                        <div class="process-number">01</div>
+                        <div>
+                            <h3>Persistent History</h3>
+                            <p>Every project similarity analysis is securely linked to your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-line"></div>
+
+                    <div class="process-item">
+                        <div class="process-number">02</div>
+                        <div>
+                            <h3>Track Risk Levels</h3>
+                            <p>Monitor your project idea's risk metrics and innovation gaps across revisions.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-line"></div>
+
+                    <div class="process-item">
+                        <div class="process-number">03</div>
+                        <div>
+                            <h3>Private & Secure</h3>
+                            <p>Your analysis history is strictly isolated and accessible only by you.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

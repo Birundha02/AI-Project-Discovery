@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="project-submit-page">
+
+    <!-- PAGE HEADER -->
+    <section class="submit-hero">
+
+        <div>
+            <div class="results-eyebrow">
+                ✦ STUDENT ONBOARDING
+            </div>
+
+            <h1>
+                Create Your <span>Student Account</span>
+            </h1>
+
+            <p>
+                Register to unlock full project discovery features, save similarity checks,
+                and receive tailored innovation gap recommendations.
+            </p>
+        </div>
+
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+            Already have an account? Sign In →
+        </a>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="submit-layout">
+
+        <!-- REGISTRATION FORM CARD -->
+        <section class="project-form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+                    📝
+                </div>
+
+                <div>
+                    <span class="small-eyebrow">
+                        STUDENT REGISTRATION
+                    </span>
+
+                    <h2>
+                        Account Details
+                    </h2>
+
+                    <p>
+                        Please enter your academic credentials to create your student profile.
+                    </p>
+                </div>
+
+            </div>
+
+            {% if error %}
+                <div class="alert alert-error">
+                    ⚠️ {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <!-- FULL NAME -->
+                <div class="form-group">
+
+                    <label for="full_name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="e.g. Alex Morgan"
+                        value="{{ full_name or '' }}"
+                        required
+                        autocomplete="name"
+                    >
+
+                    <small class="field-help">
+                        Enter your first and last name.
+                    </small>
+
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Student Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="e.g. alex.morgan@university.edu"
+                        value="{{ email or '' }}"
+                        required
+                        autocomplete="email"
+                    >
+
+                    <small class="field-help">
+                        Your university or personal email. Must be unique.
+                    </small>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Choose a secure password (min. 6 characters)"
+                        required
+                        autocomplete="new-password"
+                    >
+
+                    <small class="field-help">
+                        Must be at least 6 characters. Passwords are securely hashed using Werkzeug.
+                    </small>
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Re-type your password"
+                        required
+                        autocomplete="new-password"
+                    >
+
+                    <small class="field-help">
+                        Must match the password entered above.
+                    </small>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="form-submit-row">
+
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        ✦ Complete Registration
+                    </button>
+
+                </div>
+
+                <div style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 0.95rem;">
+                    Already registered?
+                    <a href="{{ url_for('auth.login') }}" style="color: var(--primary); font-weight: 600; text-decoration: underline;">
+                        Sign In Here
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="submission-info">
+
+            <div class="submit-info-card">
+
+                <div class="info-card-icon">
+                    🛡️
+                </div>
+
+                <span class="small-eyebrow">
+                    DATA PRIVACY
+                </span>
+
+                <h2>
+                    Secure & Academic
+                </h2>
+
+                <div class="process-list">
+
+                    <div class="process-item">
+                        <div class="process-number">01</div>
+                        <div>
+                            <h3>Encrypted Credentials</h3>
+                            <p>Passwords are protected using cryptographic hashing algorithms. We never store plain text passwords.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-line"></div>
+
+                    <div class="process-item">
+                        <div class="process-number">02</div>
+                        <div>
+                            <h3>Private Project Ideas</h3>
+                            <p>Draft queries are private to your account until you choose to register them in the repository.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-line"></div>
+
+                    <div class="process-item">
+                        <div class="process-number">03</div>
+                        <div>
+                            <h3>Mentorship Ready</h3>
+                            <p>Connect with university faculty and domain mentors directly based on your project focus.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

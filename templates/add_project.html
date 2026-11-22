@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Project | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="project-submit-page">
+
+    <!-- PAGE HEADER -->
+    <section class="submit-hero">
+
+        <div>
+            <div class="results-eyebrow">
+                ✦ PROJECT REPOSITORY
+            </div>
+
+            <h1>
+                Add a New <span>Project</span>
+            </h1>
+
+            <p>
+                Add an academic project to the repository so the
+                discovery system can use it for future similarity analysis.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('views.repository') }}"
+            class="btn btn-secondary"
+        >
+            ← Repository
+        </a>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="submit-layout">
+
+        <!-- FORM -->
+        <section class="project-form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+                    ✦
+                </div>
+
+                <div>
+                    <span class="small-eyebrow">
+                        PROJECT DETAILS
+                    </span>
+
+                    <h2>
+                        Project Information
+                    </h2>
+
+                    <p>
+                        Provide clear and accurate information
+                        about your academic project.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if error %}
+
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                <!-- TITLE -->
+                <div class="form-group">
+
+                    <label for="title">
+                        Project Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="e.g. AI-Based Student Attendance System"
+                        required
+                    >
+
+                    <small class="field-help">
+                        Use a clear and specific title for your project.
+                    </small>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Project Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the problem, proposed solution, main features, and purpose of your project..."
+                        required
+                    ></textarea>
+
+                    <small class="field-help">
+                        A detailed description helps the AI system
+                        perform more meaningful semantic comparisons.
+                    </small>
+
+                </div>
+
+
+                <!-- DOMAIN -->
+                <div class="form-group">
+
+                    <label for="domain">
+                        Project Domain
+                    </label>
+
+                    <input
+                        type="text"
+                        id="domain"
+                        name="domain"
+                        placeholder="e.g. Artificial Intelligence"
+                        required
+                    >
+
+                    <small class="field-help">
+                        Enter the primary domain or application area.
+                    </small>
+
+                </div>
+
+
+                <!-- TECHNOLOGIES -->
+                <div class="form-group">
+
+                    <label for="technologies">
+                        Technologies Used
+                    </label>
+
+                    <input
+                        type="text"
+                        id="technologies"
+                        name="technologies"
+                        placeholder="e.g. Python, Flask, Machine Learning"
+                        required
+                    >
+
+                    <small class="field-help">
+                        Separate multiple technologies using commas.
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-submit-row">
+
+                    <a
+                        href="{{ url_for('views.repository') }}"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        ✦ Add Project
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="submission-info">
+
+
+            <!-- HOW IT WORKS -->
+            <div class="submit-info-card">
+
+                <div class="info-card-icon">
+                    ◈
+                </div>
+
+                <span class="small-eyebrow">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    What happens after you add a project?
+                </h2>
+
+
+                <div class="process-list">
+
+                    <div class="process-item">
+
+                        <div class="process-number">
+                            01
+                        </div>
+
+                        <div>
+                            <h3>Store</h3>
+
+                            <p>
+                                Your project is added to the
+                                academic project repository.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-line"></div>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number">
+                            02
+                        </div>
+
+                        <div>
+                            <h3>Index</h3>
+
+                            <p>
+                                The project is added to the AI
+                                similarity search index.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-line"></div>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number">
+                            03
+                        </div>
+
+                        <div>
+                            <h3>Compare</h3>
+
+                            <p>
+                                Future submissions can be compared
+                                against this project.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI TIP -->
+            <div class="submit-tip-card">
+
+                <div class="tip-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <span class="small-eyebrow">
+                        AI TIP
+                    </span>
+
+                    <h3>
+                        Be descriptive
+                    </h3>
+
+                    <p>
+                        Include the project's purpose, key features,
+                        domain and technologies to get more informative
+                        similarity results.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

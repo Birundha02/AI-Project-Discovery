@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Project Repository | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <div>
+        <h1>Project Repository</h1>
+
+        <p>
+            Browse previously stored academic projects
+            used by the discovery system.
+        </p>
+    </div>
+
+    <a href="/repository/add" class="btn btn-primary">
+        + Add New Project
+    </a>
+
+</section>
+
+
+<section class="repository-section">
+
+    {% if projects %}
+
+    <div class="repository-grid">
+
+        {% for project in projects %}
+
+        <article class="project-card">
+
+            <div class="project-number">
+                PROJECT #{{ project.id }}
+            </div>
+
+            <h2>
+                {{ project.title }}
+            </h2>
+
+            <p class="description">
+                {{ project.description }}
+            </p>
+
+
+            <div class="project-detail">
+
+                <strong>Domain</strong>
+
+                <span>
+                    {{ project.domain }}
+                </span>
+
+            </div>
+
+
+            <div class="project-detail technologies-section">
+
+                <strong>Technologies</strong>
+
+                <div class="technology-tags">
+
+                    {% for technology in project.technologies.split(",") %}
+
+                        <span class="tag">
+                            {{ technology.strip() }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="card empty-state">
+
+        <div class="empty-icon">
+            📂
+        </div>
+
+        <h2>No Projects Found</h2>
+
+        <p>
+            There are currently no projects in the repository.
+            Add your first academic project to get started.
+        </p>
+
+        <a href="/repository/add" class="btn btn-primary">
+            + Add New Project
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

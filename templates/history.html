@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Personal Analysis History | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="student-history-page">
+
+    <!-- PAGE HERO -->
+    <section class="history-hero">
+
+        <div>
+            <div class="results-eyebrow">
+                ✦ PERSONAL ARCHIVE
+            </div>
+
+            <h1>
+                Analysis <span>History</span>
+            </h1>
+
+            <p>
+                Browse all previous project similarity evaluations saved to your account.
+                Click on any project to review its full AI explainability report and innovation gap recommendations.
+            </p>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+
+            <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+                ✦ New Similarity Check
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ANALYSES LIST -->
+    <section class="history-content-section">
+
+        {% if analyses %}
+
+            <div class="history-stats-bar">
+                <span>Showing <strong>{{ analyses|length }}</strong> saved analysis records</span>
+                <span class="table-text-muted">Sorted chronologically (most recent first)</span>
+            </div>
+
+            <div class="analyses-table-container">
+
+                <table class="analyses-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Submitted Project Title</th>
+                            <th>Domain</th>
+                            <th>Technologies</th>
+                            <th>Top Match Score</th>
+                            <th>Risk Assessment</th>
+                            <th>Analysis Date</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in analyses %}
+                        <tr>
+                            <td class="table-index">
+                                {{ loop.index }}
+                            </td>
+
+                            <td class="table-project-title">
+                                <strong>{{ item.title }}</strong>
+                                {% if item.description %}
+                                    <div class="table-desc-preview" title="{{ item.description }}">
+                                        {{ item.description[:90] }}...
+                                    </div>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="table-badge">{{ item.domain }}</span>
+                            </td>
+
+                            <td class="table-techs">
+                                <span class="table-text-muted">{{ item.technologies }}</span>
+                            </td>
+
+                            <td>
+                                <strong class="table-score">
+                                    {{ "%.2f"|format(item.hybrid_score * 100) }}%
+                                </strong>
+                            </td>
+
+                            <td>
+                                {% if item.risk_level == "HIGH" %}
+                                    <span class="risk risk-high">HIGH RISK</span>
+                                {% elif item.risk_level == "MODERATE" %}
+                                    <span class="risk risk-moderate">MODERATE</span>
+                                {% else %}
+                                    <span class="risk risk-low">LOW RISK</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="table-date">
+                                {{ item.created_at[:16] if item.created_at else 'Recent' }}
+                            </td>
+
+                            <td style="text-align: right;">
+                                <a href="{{ url_for('auth.view_history_detail', analysis_id=item.id) }}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Open full AI analysis results">
+                                    View Results →
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+            <div class="dashboard-empty-card">
+
+                <div class="empty-icon">
+                    📁
+                </div>
+
+                <h3>No Saved Analyses</h3>
+
+                <p>
+                    You have not performed any similarity checks yet while signed in.
+                    When you run an analysis through the Similarity Checker, it will automatically
+                    be saved here for your future reference and faculty reviews.
+                </p>
+
+                <a href="{{ url_for('similarity') }}" class="btn btn-primary" style="margin-top: 16px;">
+                    ✦ Start a Similarity Check
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

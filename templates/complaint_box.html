@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+
+{% block title %}Public Problem Submission | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="problem-submit-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <section class="problem-submit-hero">
+
+        <div>
+
+            <div class="results-eyebrow">
+                ✦ REAL-WORLD PROBLEM NETWORK
+            </div>
+
+            <h1>
+                Submit a
+                <span>Real-World Problem</span>
+            </h1>
+
+            <p>
+                Have a problem that could be addressed through a
+                student project? Share it with the platform and
+                help turn real-world challenges into project ideas.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('views.public_problems') }}"
+            class="btn btn-secondary"
+        >
+            Explore Problems →
+        </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+         ===================================================== -->
+
+    <div class="problem-submit-layout">
+
+
+        <!-- =================================================
+             FORM
+             ================================================= -->
+
+        <section class="problem-form-card">
+
+            <div class="problem-form-header">
+
+                <div class="problem-form-icon">
+                    📢
+                </div>
+
+                <div>
+
+                    <span class="small-eyebrow">
+                        PROBLEM SUBMISSION
+                    </span>
+
+                    <h2>
+                        Describe the Challenge
+                    </h2>
+
+                    <p>
+                        Provide enough detail for students to
+                        understand the problem and explore solutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if error %}
+
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            {% if success %}
+
+                <!-- SUCCESS -->
+
+                <div class="problem-success">
+
+                    <div class="problem-success-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span class="small-eyebrow">
+                            SUBMISSION RECEIVED
+                        </span>
+
+                        <h2>
+                            Problem Submitted Successfully
+                        </h2>
+
+                        <p>
+                            {{ success }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="success-action-row">
+
+                    <a
+                        href="{{ url_for('views.public_problems') }}"
+                        class="btn btn-primary"
+                    >
+                        View Submitted Problems
+                    </a>
+
+                    <a
+                        href="/"
+                        class="btn btn-secondary"
+                    >
+                        Back to Home
+                    </a>
+
+                </div>
+
+            {% else %}
+
+
+                <!-- FORM -->
+
+                <form method="POST">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                        <small class="field-help">
+                            Enter the name of the person submitting the problem.
+                        </small>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Your Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                        <small class="field-help">
+                            Provide an email address for possible follow-up.
+                        </small>
+
+                    </div>
+
+
+                    <!-- TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Problem Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="e.g. Difficulty tracking local waste collection"
+                            required
+                        >
+
+                        <small class="field-help">
+                            Give the problem a short, descriptive title.
+                        </small>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Problem Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Describe the problem, who is affected, why it matters, and what difficulties currently exist..."
+                            required
+                        ></textarea>
+
+                        <small class="field-help">
+                            Explain the real-world situation as clearly as possible.
+                        </small>
+
+                    </div>
+
+
+                    <!-- DOMAIN -->
+
+                    <div class="form-group">
+
+                        <label for="domain">
+                            Domain
+                        </label>
+
+                        <input
+                            type="text"
+                            id="domain"
+                            name="domain"
+                            placeholder="e.g. Environment, Healthcare, Education"
+                            required
+                        >
+
+                        <small class="field-help">
+                            Mention the main area or sector related to the problem.
+                        </small>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <div class="problem-submit-row">
+
+                        <a
+                            href="/"
+                            class="btn btn-secondary"
+                        >
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            📢 Submit Problem
+                        </button>
+
+                    </div>
+
+                </form>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             SIDEBAR
+             ================================================= -->
+
+        <aside class="problem-submit-sidebar">
+
+
+            <!-- HOW IT HELPS -->
+
+            <div class="problem-info-card">
+
+                <div class="problem-info-icon">
+                    ✦
+                </div>
+
+                <span class="small-eyebrow">
+                    FROM PROBLEM TO PROJECT
+                </span>
+
+                <h2>
+                    How can your problem help students?
+                </h2>
+
+
+                <div class="problem-process">
+
+                    <div class="problem-process-item">
+
+                        <div class="problem-process-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Submit
+                            </h3>
+
+                            <p>
+                                Share a real-world challenge
+                                through this form.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-process-line"></div>
+
+
+                    <div class="problem-process-item">
+
+                        <div class="problem-process-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Discover
+                            </h3>
+
+                            <p>
+                                Students can explore submitted
+                                problems as potential project ideas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-process-line"></div>
+
+
+                    <div class="problem-process-item">
+
+                        <div class="problem-process-number">
+                            03
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Innovate
+                            </h3>
+
+                            <p>
+                                Real-world challenges can inspire
+                                practical project solutions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WRITING TIP -->
+
+            <div class="problem-tip-card">
+
+                <div class="problem-tip-icon">
+                    ✧
+                </div>
+
+                <div>
+
+                    <span class="small-eyebrow">
+                        SUBMISSION TIP
+                    </span>
+
+                    <h3>
+                        Describe the actual challenge
+                    </h3>
+
+                    <p>
+                        Focus on what is difficult today, who is
+                        affected, and what kind of improvement
+                        could make a difference.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+    </div>
+
+
+    <!-- =====================================================
+         BOTTOM
+         ===================================================== -->
+
+    <div class="problem-bottom-action">
+
+        <a
+            href="/"
+            class="btn btn-secondary"
+        >
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

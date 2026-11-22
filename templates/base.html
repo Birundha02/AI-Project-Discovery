@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Project Discovery AI{% endblock %}
+    </title>
+
+    <!-- Prevent theme flash while loading -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+            else if (savedTheme === "light") {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+            else {
+                const prefersDark =
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+                if (prefersDark) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         NAVIGATION
+         ========================================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- Brand -->
+
+            <a href="{{ url_for('home') }}" class="brand">
+
+                <span class="brand-icon">
+                    ✦
+                </span>
+
+                <span>
+                    Project Discovery AI
+                </span>
+
+            </a>
+
+
+            <!-- Navigation Links -->
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('similarity') }}">
+                    Similarity Checker
+                </a>
+
+                <a href="{{ url_for('views.repository') }}">
+                    Repository
+                </a>
+
+                <a href="{{ url_for('views.mentors') }}">
+                    Mentors
+                </a>
+
+                <a href="{{ url_for('views.industries') }}">
+                    Industries
+                </a>
+
+                {% if session.get('student_id') %}
+                    <a href="{{ url_for('auth.dashboard') }}">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('auth.history') }}">
+                        History
+                    </a>
+
+                    <div class="nav-student-profile">
+                        <span class="student-user-pill" title="{{ session.get('student_email') }}">
+                            👤 {{ session.get('student_name') }}
+                        </span>
+                        <a href="{{ url_for('auth.logout') }}" class="nav-link-logout" title="Sign out">
+                            Logout
+                        </a>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('auth.register') }}" class="btn-nav-register">
+                        Register
+                    </a>
+                {% endif %}
+
+
+                <!-- Settings -->
+
+                <div class="settings-wrapper">
+
+                    <button
+                        type="button"
+                        class="settings-button"
+                        id="settingsButton"
+                        aria-label="Open settings"
+                        title="Settings">
+
+                        ⚙️
+
+                    </button>
+
+
+                    <!-- Settings Panel -->
+
+                    <div
+                        class="settings-panel"
+                        id="settingsPanel">
+
+
+                        <!-- Header -->
+
+                        <div class="settings-header">
+
+                            <h3>
+                                Settings
+                            </h3>
+
+                            <button
+                                type="button"
+                                class="settings-close"
+                                id="settingsClose"
+                                aria-label="Close settings">
+
+                                ×
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Appearance -->
+
+                        <div class="settings-section">
+
+                            <div class="settings-section-title">
+                                Appearance
+                            </div>
+
+
+                            <div class="theme-options">
+
+                                <button
+                                    type="button"
+                                    class="theme-option"
+                                    data-theme-choice="light">
+
+                                    ☀️
+                                    <br>
+                                    Light
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="theme-option"
+                                    data-theme-choice="dark">
+
+                                    🌙
+                                    <br>
+                                    Dark
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="theme-option"
+                                    data-theme-choice="system">
+
+                                    🌓
+                                    <br>
+                                    System
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Font Size -->
+
+                        <div class="settings-section">
+
+                            <div class="settings-section-title">
+                                Font Size
+                            </div>
+
+
+                            <div class="font-options">
+
+                                <button
+                                    type="button"
+                                    class="font-option"
+                                    data-font-size="small">
+
+                                    Small
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="font-option"
+                                    data-font-size="medium">
+
+                                    Medium
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="font-option"
+                                    data-font-size="large">
+
+                                    Large
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Interface -->
+
+                        <div class="settings-section">
+
+                            <div class="settings-section-title">
+                                Interface
+                            </div>
+
+
+                            <!-- Animations -->
+
+                            <div class="setting-row">
+
+                                <span class="setting-label">
+                                    Animations
+                                </span>
+
+
+                                <label class="toggle">
+
+                                    <input
+                                        type="checkbox"
+                                        id="animationsToggle"
+                                        checked>
+
+                                    <span class="toggle-slider"></span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- High Contrast -->
+
+                            <div class="setting-row">
+
+                                <span class="setting-label">
+                                    High Contrast
+                                </span>
+
+
+                                <label class="toggle">
+
+                                    <input
+                                        type="checkbox"
+                                        id="contrastToggle">
+
+                                    <span class="toggle-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Reset -->
+
+                        <div class="settings-section">
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary"
+                                id="resetSettings"
+                                style="width:100%;">
+
+                                Reset Settings
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="page-container">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+
+            <div>
+
+                <strong>
+                    Project Discovery AI
+                </strong>
+
+                <p>
+                    Intelligent project discovery,
+                    similarity analysis and innovation support.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="{{ url_for('similarity') }}">
+                    Similarity Checker
+                </a>
+
+                <a href="{{ url_for('views.repository') }}">
+                    Repository
+                </a>
+
+                <a href="{{ url_for('views.mentors') }}">
+                    Mentors
+                </a>
+
+                <a href="{{ url_for('views.industries') }}">
+                    Industries
+                </a>
+
+                <a href="{{ url_for('views.complaint_box') }}">
+                    Submit a Problem
+                </a>
+
+                {% if session.get('student_id') %}
+                    <a href="{{ url_for('auth.dashboard') }}">
+                        Dashboard
+                    </a>
+                    <a href="{{ url_for('auth.history') }}">
+                        My Analysis History
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">
+                        Student Login
+                    </a>
+                    <a href="{{ url_for('auth.register') }}">
+                        Student Register
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Project Discovery AI
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         SETTINGS JAVASCRIPT
+         ========================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            /* =====================================
+               ELEMENTS
+               ===================================== */
+
+            const settingsButton =
+                document.getElementById("settingsButton");
+
+            const settingsPanel =
+                document.getElementById("settingsPanel");
+
+            const settingsClose =
+                document.getElementById("settingsClose");
+
+            const resetSettings =
+                document.getElementById("resetSettings");
+
+            const animationsToggle =
+                document.getElementById("animationsToggle");
+
+            const contrastToggle =
+                document.getElementById("contrastToggle");
+
+
+            /* =====================================
+               SETTINGS PANEL
+               ===================================== */
+
+            settingsButton.addEventListener("click", function (event) {
+
+                event.stopPropagation();
+
+                settingsPanel.classList.toggle("active");
+
+            });
+
+
+            settingsClose.addEventListener("click", function () {
+
+                settingsPanel.classList.remove("active");
+
+            });
+
+
+            /*
+             * Clicking outside the panel closes it.
+             */
+
+            document.addEventListener("click", function (event) {
+
+                if (
+                    !settingsPanel.contains(event.target) &&
+                    !settingsButton.contains(event.target)
+                ) {
+
+                    settingsPanel.classList.remove("active");
+
+                }
+
+            });
+
+
+            /* =====================================
+               THEME
+               ===================================== */
+
+            const themeOptions =
+                document.querySelectorAll("[data-theme-choice]");
+
+
+            function applyTheme(theme) {
+
+                if (theme === "dark") {
+
+                    document.documentElement
+                        .setAttribute("data-theme", "dark");
+
+                }
+
+                else if (theme === "light") {
+
+                    document.documentElement
+                        .setAttribute("data-theme", "light");
+
+                }
+
+                else {
+
+                    /*
+                     * System theme
+                     */
+
+                    const prefersDark =
+                        window.matchMedia &&
+                        window.matchMedia(
+                            "(prefers-color-scheme: dark)"
+                        ).matches;
+
+                    if (prefersDark) {
+
+                        document.documentElement
+                            .setAttribute("data-theme", "dark");
+
+                    }
+                    else {
+
+                        document.documentElement
+                            .setAttribute("data-theme", "light");
+
+                    }
+
+                }
+
+
+                localStorage.setItem("theme", theme);
+
+                updateThemeButtons(theme);
+
+            }
+
+
+            function updateThemeButtons(theme) {
+
+                themeOptions.forEach(function (button) {
+
+                    button.classList.remove("active");
+
+                    if (
+                        button.dataset.themeChoice === theme
+                    ) {
+
+                        button.classList.add("active");
+
+                    }
+
+                });
+
+            }
+
+
+            themeOptions.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const theme =
+                        button.dataset.themeChoice;
+
+                    applyTheme(theme);
+
+                });
+
+            });
+
+
+            /* =====================================
+               FONT SIZE
+               ===================================== */
+
+            const fontOptions =
+                document.querySelectorAll("[data-font-size]");
+
+
+            function applyFontSize(size) {
+
+    document.documentElement.classList.remove(
+        "font-small",
+        "font-medium",
+        "font-large"
+    );
+
+    if (size === "small") {
+
+        document.documentElement.classList.add("font-small");
+
+    }
+    else if (size === "large") {
+
+        document.documentElement.classList.add("font-large");
+
+    }
+    else {
+
+        document.documentElement.classList.add("font-medium");
+
+    }
+
+    localStorage.setItem("fontSize", size);
+
+    updateFontButtons(size);
+}
+            function updateFontButtons(size) {
+
+                fontOptions.forEach(function (button) {
+
+                    button.classList.remove("active");
+
+                    if (
+                        button.dataset.fontSize === size
+                    ) {
+
+                        button.classList.add("active");
+
+                    }
+
+                });
+
+            }
+
+
+            fontOptions.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const size =
+                        button.dataset.fontSize;
+
+                    applyFontSize(size);
+
+                });
+
+            });
+
+
+            /* =====================================
+               ANIMATIONS
+               ===================================== */
+
+            function applyAnimations(enabled) {
+
+                if (enabled) {
+
+                    document.body.classList.remove(
+                        "no-animations"
+                    );
+
+                }
+                else {
+
+                    document.body.classList.add(
+                        "no-animations"
+                    );
+
+                }
+
+
+                animationsToggle.checked = enabled;
+
+                localStorage.setItem(
+                    "animations",
+                    enabled
+                );
+
+            }
+
+
+            animationsToggle.addEventListener(
+                "change",
+                function () {
+
+                    applyAnimations(
+                        animationsToggle.checked
+                    );
+
+                }
+            );
+
+
+            /* =====================================
+               HIGH CONTRAST
+               ===================================== */
+
+            function applyContrast(enabled) {
+
+                if (enabled) {
+
+                    document.body.classList.add(
+                        "high-contrast"
+                    );
+
+                }
+                else {
+
+                    document.body.classList.remove(
+                        "high-contrast"
+                    );
+
+                }
+
+
+                contrastToggle.checked = enabled;
+
+                localStorage.setItem(
+                    "contrast",
+                    enabled
+                );
+
+            }
+
+
+            contrastToggle.addEventListener(
+                "change",
+                function () {
+
+                    applyContrast(
+                        contrastToggle.checked
+                    );
+
+                }
+            );
+
+
+            /* =====================================
+               RESET SETTINGS
+               ===================================== */
+
+            resetSettings.addEventListener(
+                "click",
+                function () {
+
+                    localStorage.removeItem("theme");
+
+                    localStorage.removeItem("fontSize");
+
+                    localStorage.removeItem("animations");
+
+                    localStorage.removeItem("contrast");
+
+
+                    /*
+                     * Default values
+                     */
+
+                    applyTheme("system");
+
+                    applyFontSize("medium");
+
+                    applyAnimations(true);
+
+                    applyContrast(false);
+
+                }
+            );
+
+
+            /* =====================================
+               LOAD SAVED SETTINGS
+               ===================================== */
+
+            const savedTheme =
+                localStorage.getItem("theme") || "system";
+
+            const savedFontSize =
+                localStorage.getItem("fontSize") || "medium";
+
+            const savedAnimations =
+                localStorage.getItem("animations") !== "false";
+
+            const savedContrast =
+                localStorage.getItem("contrast") === "true";
+
+
+            applyTheme(savedTheme);
+
+            applyFontSize(savedFontSize);
+
+            applyAnimations(savedAnimations);
+
+            applyContrast(savedContrast);
+
+
+            /* =====================================
+               SYSTEM THEME CHANGES
+               ===================================== */
+
+            const systemTheme =
+                window.matchMedia(
+                    "(prefers-color-scheme: dark)"
+                );
+
+
+            systemTheme.addEventListener(
+                "change",
+                function () {
+
+                    const currentTheme =
+                        localStorage.getItem("theme");
+
+                    if (currentTheme === "system") {
+
+                        applyTheme("system");
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

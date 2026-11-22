@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="hero-badge">
+        ✦ AI-Powered Project Intelligence
+    </div>
+
+    <h1>
+        Discover Better Projects.
+        <span>Build With Confidence.</span>
+    </h1>
+
+    <p>
+        Analyze project similarity, identify innovation gaps,
+        explore existing projects, and get AI-powered recommendations
+        before you finalize your project idea.
+    </p>
+
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+
+        <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+            🔍 Check Project Similarity
+        </a>
+
+        <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
+            📚 Explore Repository
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Features -->
+<section class="section">
+
+    <div class="section-title">
+        <h2>Everything You Need for Project Discovery</h2>
+
+        <p>
+            A single platform to analyze, improve and explore academic
+            project ideas.
+        </p>
+    </div>
+
+
+    <div class="card-grid">
+
+        <!-- Similarity -->
+        <div class="card">
+
+            <div class="card-icon">
+                🔍
+            </div>
+
+            <h3>Project Similarity Checker</h3>
+
+            <p>
+                Compare your proposed project with existing projects
+                using semantic and hybrid similarity analysis.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+                Check Similarity →
+            </a>
+
+        </div>
+
+
+        <!-- Repository -->
+        <div class="card">
+
+            <div class="card-icon">
+                📚
+            </div>
+
+            <h3>Project Repository</h3>
+
+            <p>
+                Explore previously submitted academic projects,
+                technologies, domains and project descriptions.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
+                Explore Projects →
+            </a>
+
+        </div>
+
+
+        <!-- AI Suggestions -->
+        <div class="card">
+
+            <div class="card-icon">
+                ✨
+            </div>
+
+            <h3>AI Recommendations</h3>
+
+            <p>
+                Receive suggestions based on similarity results,
+                innovation gaps and differences between projects.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('similarity') }}" class="btn btn-secondary">
+                Get Recommendations →
+            </a>
+
+        </div>
+
+
+        <!-- Mentor -->
+        <div class="card">
+
+            <div class="card-icon">
+                👨‍🏫
+            </div>
+
+            <h3>Mentor Support</h3>
+
+            <p>
+                Explore mentors based on their expertise and submit
+                a mentorship request for your project.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('views.mentors') }}" class="btn btn-secondary">
+                Find a Mentor →
+            </a>
+
+        </div>
+
+
+        <!-- Industry -->
+        <div class="card">
+
+            <div class="card-icon">
+                🏢
+            </div>
+
+            <h3>Industry Suggestions</h3>
+
+            <p>
+                Explore industry domains, opportunities and example
+                technology use cases related to academic projects.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('views.industries') }}" class="btn btn-secondary">
+                Explore Industries →
+            </a>
+
+        </div>
+
+
+        <!-- Public Problems -->
+        <div class="card">
+
+            <div class="card-icon">
+                📢
+            </div>
+
+            <h3>Problem Submission</h3>
+
+            <p>
+                Submit real-world problems that can inspire future
+                academic projects and innovation.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('views.complaint_box') }}" class="btn btn-secondary">
+                Submit a Problem →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- How It Works -->
+<section class="section">
+
+    <div class="section-title">
+        <h2>How It Works</h2>
+
+        <p>
+            Turn your project idea into a more clearly differentiated proposal.
+        </p>
+    </div>
+
+
+    <div class="card-grid">
+
+        <div class="card">
+
+            <div class="card-icon">
+                01
+            </div>
+
+            <h3>Enter Your Project</h3>
+
+            <p>
+                Provide your project title, description, domain
+                and technologies.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                02
+            </div>
+
+            <h3>AI Analysis</h3>
+
+            <p>
+                The platform analyzes semantic, title, domain
+                and technology similarities.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                03
+            </div>
+
+            <h3>Improve Your Idea</h3>
+
+            <p>
+                Review explanations, innovation gaps and AI-generated
+                recommendations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Final CTA -->
+<section class="section">
+
+    <div class="card" style="text-align:center; padding:45px;">
+
+        <h2 style="font-size:28px; margin-bottom:10px;">
+            Have a Project Idea?
+        </h2>
+
+        <p style="color:#687184; margin-bottom:22px;">
+            Check it against existing projects before you finalize it.
+        </p>
+
+        <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+            Start Project Analysis →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

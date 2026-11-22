@@ -1,0 +1,1208 @@
+{% extends "base.html" %}
+
+{% block title %}Similarity Results | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="results-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <section class="results-hero">
+
+        <div class="results-heading">
+
+            <div class="results-eyebrow">
+                ✦ AI PROJECT ANALYSIS
+            </div>
+
+            <h1>
+                Similarity Analysis
+                <span>Results</span>
+            </h1>
+
+            <p>
+                AI-powered analysis of your submitted project
+                against projects in the repository.
+            </p>
+
+            {% if from_history %}
+            <div class="history-record-badge">
+                <span>📅 Saved Analysis Record: {{ analysis_date }}</span>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            {% if from_history %}
+            <a href="{{ url_for('auth.history') }}" class="btn btn-secondary">
+                ← Back to History
+            </a>
+            {% endif %}
+
+            <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+                + Analyze Another Project
+            </a>
+        </div>
+
+    </section>
+
+
+    {% if results %}
+
+        {% for project in results %}
+
+        <!-- =================================================
+             MAIN RESULT
+             ================================================= -->
+
+        <section class="analysis-dashboard">
+
+
+            <!-- =============================================
+                 TOP PROJECT + SCORE
+                 ============================================= -->
+
+            <div class="analysis-top">
+
+
+                <!-- Matched Project -->
+
+                <div class="matched-project-card">
+
+                    <div class="project-card-label">
+                        MATCHED PROJECT
+                    </div>
+
+                    <div class="project-title-row">
+
+                        <div>
+
+                            <h2>
+                                {{ project["title"] }}
+                            </h2>
+
+                            <p class="existing-label">
+                                Existing project in repository
+                            </p>
+
+                        </div>
+
+                        {% if project["risk"] == "HIGH" %}
+
+                            <span class="risk risk-high">
+                                HIGH RISK
+                            </span>
+
+                        {% elif project["risk"] == "MODERATE" %}
+
+                            <span class="risk risk-moderate">
+                                MODERATE RISK
+                            </span>
+
+                        {% else %}
+
+                            <span class="risk risk-low">
+                                LOW RISK
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p class="matched-description">
+                        {{ project["description"] }}
+                    </p>
+
+
+                    <div class="project-meta-row">
+
+                        <div class="meta-item">
+
+                            <span class="meta-label">
+                                DOMAIN
+                            </span>
+
+                            <span class="meta-value">
+                                {{ project["domain"] }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="meta-item">
+
+                            <span class="meta-label">
+                                TECHNOLOGIES
+                            </span>
+
+                            <div class="meta-tags">
+
+                                {% for technology in project["technologies"].split(",") %}
+
+                                    <span class="result-tag">
+                                        {{ technology.strip() }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Overall Score -->
+
+                <div class="overall-score-card">
+
+                    <div class="score-card-top">
+
+                        <span>
+                            OVERALL SIMILARITY
+                        </span>
+
+                        <div class="score-sparkle">
+                            ✦
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-circle
+                        {% if project['risk'] == 'HIGH' %}
+                            score-high
+                        {% elif project['risk'] == 'MODERATE' %}
+                            score-moderate
+                        {% else %}
+                            score-low
+                        {% endif %}"
+                        style="--score: {{ project['hybrid_score'] * 100 }}%;">
+
+                        <div class="score-circle-inner">
+
+                            <strong>
+                                {{ "%.2f"|format(project["hybrid_score"] * 100) }}%
+                            </strong>
+
+                            <span>
+                                Similarity
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-status">
+
+                        {% if project["risk"] == "HIGH" %}
+
+                            <span class="risk risk-high">
+                                HIGH RISK
+                            </span>
+
+                        {% elif project["risk"] == "MODERATE" %}
+
+                            <span class="risk risk-moderate">
+                                MODERATE RISK
+                            </span>
+
+                        {% else %}
+
+                            <span class="risk risk-low">
+                                LOW RISK
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p>
+                        Combined semantic, title,
+                        domain and technology analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 SIMILARITY METRICS
+                 ============================================= -->
+
+            <section class="metrics-section">
+
+                <div class="section-heading-row">
+
+                    <div>
+
+                        <div class="small-eyebrow">
+                            BREAKDOWN
+                        </div>
+
+                        <h2>
+                            Similarity Metrics
+                        </h2>
+
+                    </div>
+
+                    <span class="analysis-badge">
+                        4 ANALYSIS DIMENSIONS
+                    </span>
+
+                </div>
+
+
+                <div class="metrics-grid">
+
+
+                    <!-- Semantic -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <div class="metric-icon">
+                                ◈
+                            </div>
+
+                            <span class="metric-percentage">
+                                {{ "%.2f"|format(project["semantic_score"] * 100) }}%
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Semantic Similarity
+                        </h3>
+
+                        <p>
+                            Meaning and contextual similarity
+                            between project descriptions.
+                        </p>
+
+                        <div class="metric-bar">
+
+                            <div
+                                class="metric-bar-fill"
+                                style="width: {{ project['semantic_score'] * 100 }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Title -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <div class="metric-icon">
+                                Aa
+                            </div>
+
+                            <span class="metric-percentage">
+                                {{ "%.2f"|format(project["title_score"] * 100) }}%
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Title Similarity
+                        </h3>
+
+                        <p>
+                            Similarity between the project
+                            titles and their meaning.
+                        </p>
+
+                        <div class="metric-bar">
+
+                            <div
+                                class="metric-bar-fill"
+                                style="width: {{ project['title_score'] * 100 }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Domain -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <div class="metric-icon">
+                                ◉
+                            </div>
+
+                            <span class="metric-percentage">
+                                {{ "%.2f"|format(project["domain_score"] * 100) }}%
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Domain Similarity
+                        </h3>
+
+                        <p>
+                            Whether both projects belong
+                            to the same application domain.
+                        </p>
+
+                        <div class="metric-bar">
+
+                            <div
+                                class="metric-bar-fill"
+                                style="width: {{ project['domain_score'] * 100 }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Technology -->
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+
+                            <div class="metric-icon">
+                                </ >
+                            </div>
+
+                            <span class="metric-percentage">
+                                {{ "%.2f"|format(project["technology_score"] * 100) }}%
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Technology Similarity
+                        </h3>
+
+                        <p>
+                            Overlap between technologies used
+                            by both projects.
+                        </p>
+
+                        <div class="metric-bar">
+
+                            <div
+                                class="metric-bar-fill"
+                                style="width: {{ project['technology_score'] * 100 }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 ANALYSIS GRID
+                 ============================================= -->
+
+            <div class="analysis-grid">
+
+
+                <!-- WHY SIMILAR -->
+
+                <section class="analysis-card explanation-card">
+
+                    <div class="analysis-card-header">
+
+                        <div class="analysis-icon">
+                            ✦
+                        </div>
+
+                        <div>
+
+                            <span class="small-eyebrow">
+                                AI EXPLANATION
+                            </span>
+
+                            <h2>
+                                Why Are These Projects Similar?
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if project["explanation"]["reasons"] %}
+
+                        <div class="reason-list">
+
+                            {% for reason in project["explanation"]["reasons"] %}
+
+                                <div class="reason-item">
+
+                                    <span class="reason-check">
+                                        ✓
+                                    </span>
+
+                                    <p>
+                                        {{ reason }}
+                                    </p>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="empty-analysis">
+                            No specific similarity reasons were identified.
+                        </p>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- PROJECT INFORMATION -->
+
+                <section class="analysis-card">
+
+                    <div class="analysis-card-header">
+
+                        <div class="analysis-icon">
+                            ◫
+                        </div>
+
+                        <div>
+
+                            <span class="small-eyebrow">
+                                PROJECT PROFILE
+                            </span>
+
+                            <h2>
+                                Project Information
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="info-list">
+
+                        <div class="info-row">
+
+                            <span>
+                                Domain
+                            </span>
+
+                            <strong>
+                                {{ project["domain"] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-row vertical">
+
+                            <span>
+                                Technologies
+                            </span>
+
+                            <div class="info-tags">
+
+                                {% for technology in project["technologies"].split(",") %}
+
+                                    <span class="result-tag">
+                                        {{ technology.strip() }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =============================================
+                 INNOVATION GAP
+                 ============================================= -->
+
+            <section class="innovation-card">
+
+                <div class="innovation-header">
+
+                    <div class="innovation-icon">
+                        ✧
+                    </div>
+
+                    <div>
+
+                        <span class="small-eyebrow">
+                            INNOVATION ANALYSIS
+                        </span>
+
+                        <h2>
+                            Innovation Gap
+                        </h2>
+
+                        <p>
+                            Areas where your project differs from
+                            the matched project.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="innovation-grid">
+
+
+                    {% if project["innovation_gap"]["common_concepts"] %}
+
+                    <div class="innovation-item common">
+
+                        <span class="innovation-item-icon">
+                            ≈
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Common Concepts
+                            </h3>
+
+                            <p>
+                                {{ project["innovation_gap"]["common_concepts"] | join(", ") }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if project["innovation_gap"]["unique_concepts"] %}
+
+                    <div class="innovation-item unique">
+
+                        <span class="innovation-item-icon">
+                            +
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Unique Concepts
+                            </h3>
+
+                            <p>
+                                {{ project["innovation_gap"]["unique_concepts"] | join(", ") }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if project["innovation_gap"]["technology_gaps"] %}
+
+                    <div class="innovation-item gap">
+
+                        <span class="innovation-item-icon">
+                            ◇
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Technology Gaps
+                            </h3>
+
+                            <p>
+                                {{ project["innovation_gap"]["technology_gaps"] | join(", ") }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if project["innovation_gap"]["submitted_only_technologies"] %}
+
+                    <div class="innovation-item advantage">
+
+                        <span class="innovation-item-icon">
+                            ✓
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Your Additional Technologies
+                            </h3>
+
+                            <p>
+                                {{ project["innovation_gap"]["submitted_only_technologies"] | join(", ") }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 AI RECOMMENDATIONS
+                 ============================================= -->
+
+            <section class="recommendation-card">
+
+                <div class="recommendation-header">
+
+                    <div class="recommendation-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <span class="small-eyebrow">
+                            AI INSIGHTS
+                        </span>
+
+                        <h2>
+                            AI Recommendations
+                        </h2>
+
+                        <p>
+                            Suggestions generated from the similarity
+                            and innovation analysis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {% if project["recommendations"] %}
+
+                    <div class="recommendation-list">
+
+                        {% for recommendation in project["recommendations"] %}
+
+                            <div class="recommendation-item">
+
+                                <span>
+                                    {{ loop.index }}
+                                </span>
+
+                                <p>
+                                    {{ recommendation }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-analysis">
+                        No recommendations are available.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+        </section>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- =================================================
+             NO RESULTS
+             ================================================= -->
+
+        <section class="no-results-card">
+
+            <div class="no-results-icon">
+                🔍
+            </div>
+
+            <div class="small-eyebrow">
+                ANALYSIS COMPLETE
+            </div>
+
+            <h2>
+                No Similar Projects Found
+            </h2>
+
+            <p>
+                No projects were available for comparison.
+            </p>
+
+            <a
+                href="{{ url_for('similarity') }}"
+                class="btn btn-primary"
+            >
+                Check Another Project
+            </a>
+
+        </section>
+
+    {% endif %}
+
+<!-- =====================================================
+     REPORT ACTIONS
+     ===================================================== -->
+
+<section class="report-actions">
+
+    <div class="report-actions-info">
+
+        <div class="report-action-icon">
+            ✦
+        </div>
+
+        <div>
+            <span class="small-eyebrow">
+                ANALYSIS REPORT
+            </span>
+
+            <h2>
+                Save or Share Your Results
+            </h2>
+
+            <p>
+                Keep a copy of this AI analysis for your project
+                documentation or future comparison.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="report-action-buttons">
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="downloadAnalysisReport()"
+        >
+            ↓ Download Report
+        </button>
+
+
+        <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="copyAnalysisSummary()"
+        >
+            ⧉ Copy Summary
+        </button>
+
+
+        <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="window.print()"
+        >
+            ⎙ Save as PDF
+        </button>
+
+    </div>
+
+
+    <div
+        id="copySuccess"
+        class="copy-success"
+        role="status"
+    >
+        ✓ Analysis summary copied successfully.
+    </div>
+
+</section>
+    <!-- =====================================================
+         CONTINUE EXPLORING
+         ===================================================== -->
+
+    <section class="explore-section">
+
+        <div class="section-heading-row">
+
+            <div>
+
+                <div class="small-eyebrow">
+                    NEXT STEPS
+                </div>
+
+                <h2>
+                    Continue Exploring
+                </h2>
+
+                <p>
+                    Use the other platform modules to develop
+                    and improve your project idea.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <!-- Mentor -->
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    👨‍🏫
+                </div>
+
+                <div class="action-content">
+
+                    <span class="action-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Need a Mentor?
+                    </h3>
+
+                    <p>
+                        Connect with a mentor who can provide
+                        guidance and support for your project.
+                    </p>
+
+                    <a
+                        href="{{ url_for('views.mentors') }}"
+                        class="action-link"
+                    >
+                        Find a Mentor
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Problem -->
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    📢
+                </div>
+
+                <div class="action-content">
+
+                    <span class="action-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Have a Real-World Problem?
+                    </h3>
+
+                    <p>
+                        Submit a real-world problem that students
+                        could explore as a future project.
+                    </p>
+
+                    <a
+                        href="{{ url_for('views.complaint_box') }}"
+                        class="action-link"
+                    >
+                        Submit a Problem
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Industries -->
+
+            <div class="action-card">
+
+                <div class="action-icon">
+                    🏢
+                </div>
+
+                <div class="action-content">
+
+                    <span class="action-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Industry Suggestions
+                    </h3>
+
+                    <p>
+                        Explore industries, opportunities and
+                        real-world use cases related to projects.
+                    </p>
+
+                    <a
+                        href="{{ url_for('views.industries') }}"
+                        class="action-link"
+                    >
+                        Explore Industries
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="results-bottom-action">
+
+        <a
+            href="{{ url_for('similarity') }}"
+            class="btn btn-secondary"
+        >
+            ← Check Another Project
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function getAnalysisSummary() {
+
+    const lines = [];
+
+    lines.push("PROJECT DISCOVERY AI");
+    lines.push("AI SIMILARITY ANALYSIS REPORT");
+    lines.push("================================");
+    lines.push("");
+
+    lines.push("Submitted Project");
+    lines.push("-----------------");
+    lines.push(
+        "Title: " + {{ title|tojson }}
+    );
+    lines.push("");
+
+
+    {% for project in results %}
+
+    lines.push("Matched Project");
+    lines.push("----------------");
+    lines.push(
+        "Project: " + {{ project["title"]|tojson }}
+    );
+    lines.push(
+        "Domain: " + {{ project["domain"]|tojson }}
+    );
+    lines.push(
+        "Technologies: " + {{ project["technologies"]|tojson }}
+    );
+
+    lines.push(
+        "Overall Similarity: "
+        + {{ "%.2f"|format(project["hybrid_score"] * 100)|tojson }}
+        + "%"
+    );
+
+    lines.push(
+        "Risk Level: "
+        + {{ project["risk"]|tojson }}
+    );
+
+    lines.push("");
+
+    lines.push("Similarity Breakdown");
+    lines.push("--------------------");
+
+    lines.push(
+        "Semantic Similarity: "
+        + {{ "%.2f"|format(project["semantic_score"] * 100)|tojson }}
+        + "%"
+    );
+
+    lines.push(
+        "Title Similarity: "
+        + {{ "%.2f"|format(project["title_score"] * 100)|tojson }}
+        + "%"
+    );
+
+    lines.push(
+        "Domain Similarity: "
+        + {{ "%.2f"|format(project["domain_score"] * 100)|tojson }}
+        + "%"
+    );
+
+    lines.push(
+        "Technology Similarity: "
+        + {{ "%.2f"|format(project["technology_score"] * 100)|tojson }}
+        + "%"
+    );
+
+    lines.push("");
+
+    lines.push("Why Are These Projects Similar?");
+    lines.push("-------------------------------");
+
+    {% for reason in project["explanation"]["reasons"] %}
+
+    lines.push(
+        "• " + {{ reason|tojson }}
+    );
+
+    {% endfor %}
+
+    lines.push("");
+
+    lines.push("AI Recommendations");
+    lines.push("------------------");
+
+    {% for recommendation in project["recommendations"] %}
+
+    lines.push(
+        "{{ loop.index }}. "
+        + {{ recommendation|tojson }}
+    );
+
+    {% endfor %}
+
+    lines.push("");
+
+    {% endfor %}
+
+    lines.push("================================");
+    lines.push("Generated by Project Discovery AI");
+
+    return lines.join("\n");
+}
+
+
+function downloadAnalysisReport() {
+
+    const content = getAnalysisSummary();
+
+    const blob = new Blob(
+        [content],
+        {
+            type: "text/plain;charset=utf-8"
+        }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        "project-discovery-ai-analysis-report.txt";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+}
+
+
+async function copyAnalysisSummary() {
+
+    const content = getAnalysisSummary();
+
+    const successMessage =
+        document.getElementById("copySuccess");
+
+    try {
+
+        await navigator.clipboard.writeText(content);
+
+    } catch (error) {
+
+        const textarea =
+            document.createElement("textarea");
+
+        textarea.value = content;
+
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        document.execCommand("copy");
+
+        textarea.remove();
+    }
+
+    successMessage.classList.add("show");
+
+    setTimeout(
+        () => {
+            successMessage.classList.remove("show");
+        },
+        2500
+    );
+}
+
+</script>
+
+{% endblock %}

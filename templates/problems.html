@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block title %}Public Problems | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="public-problems-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <section class="public-problems-hero">
+
+        <div>
+
+            <div class="results-eyebrow">
+                ✦ REAL-WORLD PROBLEM NETWORK
+            </div>
+
+            <h1>
+                Discover
+                <span>Real-World Problems</span>
+            </h1>
+
+            <p>
+                Explore challenges submitted by users that could
+                inspire practical academic projects and innovative
+                technology solutions.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('views.complaint_box') }}"
+            class="btn btn-primary"
+        >
+            + Submit a Problem
+        </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         INTRO STATS
+         ===================================================== -->
+
+    <section class="problem-stats">
+
+        <div class="problem-stat-card">
+
+            <div class="problem-stat-icon">
+                📢
+            </div>
+
+            <div>
+
+                <span class="problem-stat-label">
+                    PROBLEMS AVAILABLE
+                </span>
+
+                <strong>
+                    {{ problems|length }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="problem-stat-card">
+
+            <div class="problem-stat-icon">
+                💡
+            </div>
+
+            <div>
+
+                <span class="problem-stat-label">
+                    PROJECT OPPORTUNITIES
+                </span>
+
+                <strong>
+                    Explore
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="problem-stat-card">
+
+            <div class="problem-stat-icon">
+                ✦
+            </div>
+
+            <div>
+
+                <span class="problem-stat-label">
+                    PURPOSE
+                </span>
+
+                <strong>
+                    Innovate
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROBLEM LIST
+         ===================================================== -->
+
+    {% if problems %}
+
+        <section class="public-problems-section">
+
+            <div class="section-heading-row">
+
+                <div>
+
+                    <span class="small-eyebrow">
+                        COMMUNITY CHALLENGES
+                    </span>
+
+                    <h2>
+                        Submitted Problems
+                    </h2>
+
+                    <p>
+                        Browse challenges that may be transformed
+                        into meaningful student projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="public-problem-grid">
+
+                {% for problem in problems %}
+
+                    <article class="public-problem-card">
+
+                        <div class="problem-card-top">
+
+                            <span class="problem-domain-tag">
+                                {{ problem["domain"] }}
+                            </span>
+
+                            <span class="problem-number">
+                                #{{ loop.index }}
+                            </span>
+
+                        </div>
+
+
+                        <h2>
+                            {{ problem["title"] }}
+                        </h2>
+
+
+                        <p class="public-problem-description">
+                            {{ problem["description"] }}
+                        </p>
+
+
+                        <div class="public-problem-footer">
+
+                            <div class="problem-submitter">
+
+                                <div class="submitter-avatar">
+                                    {{ problem["name"][0]|upper }}
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        Submitted by
+                                    </span>
+
+                                    <strong>
+                                        {{ problem["name"] }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="{{ url_for('similarity') }}"
+                                class="problem-action"
+                            >
+                                Check Similar Projects →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <!-- =================================================
+             EMPTY STATE
+             ================================================= -->
+
+        <section class="problem-empty-state">
+
+            <div class="empty-problem-icon">
+                📢
+            </div>
+
+            <span class="small-eyebrow">
+                NO PROBLEMS YET
+            </span>
+
+            <h2>
+                Be the First to Share a Challenge
+            </h2>
+
+            <p>
+                No real-world problems have been submitted yet.
+                Share a challenge that students could potentially
+                solve through an academic project.
+            </p>
+
+            <a
+                href="{{ url_for('views.complaint_box') }}"
+                class="btn btn-primary"
+            >
+                + Submit the First Problem
+            </a>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         HOW IT WORKS
+         ===================================================== -->
+
+    <section class="problem-discovery-section">
+
+        <div class="problem-discovery-header">
+
+            <span class="small-eyebrow">
+                TURN CHALLENGES INTO IDEAS
+            </span>
+
+            <h2>
+                From Real-World Problem to Project
+            </h2>
+
+            <p>
+                A submitted challenge can become a starting point
+                for students looking for meaningful project ideas.
+            </p>
+
+        </div>
+
+
+        <div class="problem-discovery-grid">
+
+
+            <div class="discovery-step">
+
+                <div class="discovery-step-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Discover
+                    </h3>
+
+                    <p>
+                        Find real-world challenges from different
+                        domains and identify problems that interest you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="discovery-arrow">
+                →
+            </div>
+
+
+            <div class="discovery-step">
+
+                <div class="discovery-step-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>
+                        Analyze
+                    </h3>
+
+                    <p>
+                        Use the Similarity Checker to compare your
+                        project idea with existing projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="discovery-arrow">
+                →
+            </div>
+
+
+            <div class="discovery-step">
+
+                <div class="discovery-step-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        Innovate
+                    </h3>
+
+                    <p>
+                        Identify opportunities to develop a useful
+                        and differentiated project solution.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         BOTTOM CTA
+         ===================================================== -->
+
+    <section class="problems-bottom-cta">
+
+        <div>
+
+            <span class="small-eyebrow">
+                HAVE A CHALLENGE?
+            </span>
+
+            <h2>
+                Help students solve a real problem.
+            </h2>
+
+            <p>
+                Submit a challenge and contribute to the
+                project's real-world problem network.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('views.complaint_box') }}"
+            class="btn btn-primary"
+        >
+            Submit a Problem →
+        </a>
+
+    </section>
+
+
+    <div class="problem-bottom-action">
+
+        <a
+            href="/"
+            class="btn btn-secondary"
+        >
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

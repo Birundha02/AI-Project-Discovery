@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Projects | Project Discovery AI{% endblock %}
+
+{% block content %}
+
+<div class="saved-projects-page">
+
+    <!-- PAGE HERO -->
+    <section class="saved-projects-hero">
+
+        <div>
+            <div class="results-eyebrow">
+                ✦ BOOKMARKED PROJECTS
+            </div>
+
+            <h1>
+                Saved <span>Projects</span>
+            </h1>
+
+            <p>
+                Your personal library of bookmarked academic projects from the repository.
+                Review technologies, methodologies, and use them as reference for your own project ideas.
+            </p>
+        </div>
+
+        <div class="saved-projects-actions">
+
+            <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('views.repository') }}" class="btn btn-primary">
+                + Browse Repository
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="saved-projects-section">
+
+        {% if projects %}
+
+            <div class="saved-projects-stats-bar">
+                <span>Showing <strong>{{ projects|length }}</strong> bookmarked project{{ 's' if projects|length != 1 else '' }}</span>
+                <span class="table-text-muted">Sorted by recently saved</span>
+            </div>
+
+            <div class="repository-grid">
+
+                {% for project in projects %}
+
+                <article class="project-card saved-project-card">
+
+                    <div class="project-card-top-row">
+
+                        <div class="project-number">
+                            PROJECT #{{ project.id }}
+                        </div>
+
+                        <span class="saved-date-pill">
+                            ⭐ Saved {{ project.saved_at[:10] if project.saved_at else '' }}
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        {{ project.title }}
+                    </h2>
+
+                    <p class="description">
+                        {{ project.description }}
+                    </p>
+
+                    <div class="project-detail">
+
+                        <strong>Domain</strong>
+
+                        <span>
+                            {{ project.domain }}
+                        </span>
+
+                    </div>
+
+                    <div class="project-detail technologies-section">
+
+                        <strong>Technologies</strong>
+
+                        <div class="technology-tags">
+
+                            {% for technology in project.technologies.split(",") %}
+
+                                <span class="tag">
+                                    {{ technology.strip() }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- CARD FOOTER ACTIONS -->
+                    <div class="saved-card-footer">
+
+                        <form action="{{ url_for('auth.unbookmark_project', project_id=project.id) }}"
+                              method="POST"
+                              class="remove-bookmark-form">
+                            <button type="submit"
+                                    class="btn btn-secondary btn-sm btn-remove-saved"
+                                    title="Remove this project from your bookmarks">
+                                ✕ Remove Bookmark
+                            </button>
+                        </form>
+
+                        <a href="{{ url_for('similarity') }}"
+                           class="btn btn-primary btn-sm"
+                           title="Check your proposal against repository projects">
+                            ✦ Check Similarity
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+            <div class="dashboard-empty-card">
+
+                <div class="empty-icon">
+                    ⭐
+                </div>
+
+                <h3>No Saved Projects Yet</h3>
+
+                <p>
+                    You have not bookmarked any projects from the repository yet.
+                    Explore the academic repository and click the <strong>☆ Save</strong> button
+                    on any project you wish to reference later!
+                </p>
+
+                <div style="margin-top: 20px;">
+                    <a href="{{ url_for('views.repository') }}" class="btn btn-primary">
+                        Browse Project Repository →
+                    </a>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

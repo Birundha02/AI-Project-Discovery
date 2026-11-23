@@ -101,5 +101,18 @@ def initialize_database():
             FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
         )
     """)
+
+    # Saved projects / bookmarks table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS saved_projects (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            project_id INTEGER NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+            FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            UNIQUE (student_id, project_id)
+        )
+    """)
     connection.commit()
     connection.close()

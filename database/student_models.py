@@ -197,6 +197,16 @@ def get_student_dashboard_stats(student_id):
     """, (student_id,))
 
     recent_rows = cursor.fetchall()
+
+    # Count saved / bookmarked projects
+    cursor.execute("""
+        SELECT COUNT(*) AS saved_count
+        FROM saved_projects
+        WHERE student_id = ?
+    """, (student_id,))
+    saved_row = cursor.fetchone()
+    saved_count = saved_row["saved_count"] if saved_row else 0
+
     connection.close()
 
     return {
@@ -204,5 +214,123 @@ def get_student_dashboard_stats(student_id):
         "high": high_count,
         "moderate": moderate_count,
         "low": low_count,
+        "saved_count": saved_count,
         "recent": [dict(r) for r in recent_rows]
     }
+
+
+# ==========================================
+# SAVED PROJECTS (BOOKMARKS) FUNCTIONS
+# ==========================================
+
+def add_bookmark(student_id, project_id):
+    """
+    Bookmark a project for a student.
+    Prevents duplicates using database unique constraint.
+    Returns True if added, False if already bookmarked.
+    """
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute("""
+            INSERT INTO saved_projects (student_id, project_id)
+            VALUES (?, ?)
+        """, (int(student_id), int(project_id)))
+        connection.commit()
+        return True
+    except sqlite3.IntegrityError:
+        # Either duplicate bookmark or foreign key constraint violation
+        return False
+    finally:
+        connection.close()
+
+
+def remove_bookmark(student_id, project_id):
+    """
+    Remove a bookmarked project for a specific student.
+    Strictly filters by student_id to prevent modifying other students' bookmarks.
+    Returns True if removed, False otherwise.
+    """
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        DELETE FROM saved_projects
+        WHERE student_id = ? AND project_id = ?
+    """, (int(student_id), int(project_id)))
+
+    rows_affected = cursor.rowcount
+    connection.commit()
+    connection.close()
+
+    return rows_affected > 0
+
+
+def get_saved_projects_by_student(student_id):
+    """
+    Retrieve all bookmarked projects for a specific student,
+    joined with project details from the projects table.
+    """
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT p.id, p.title, p.description, p.domain, p.technologies,
+               sp.created_at AS saved_at
+        FROM saved_projects sp
+        JOIN projects p ON sp.project_id = p.id
+        WHERE sp.student_id = ?
+        ORDER BY sp.created_at DESC, sp.id DESC
+    """, (int(student_id),))
+
+    rows = cursor.fetchall()
+    connection.close()
+
+    return [dict(row) for row in rows]
+
+
+def get_student_bookmarked_project_ids(student_id):
+    """
+    Return a set of project IDs bookmarked by the student.
+    Allows fast O(1) membership checks when rendering repository cards.
+    """
+    if not student_id:
+        return set()
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT project_id
+        FROM saved_projects
+        WHERE student_id = ?
+    """, (int(student_id),))
+
+    rows = cursor.fetchall()
+    connection.close()
+
+    return {row["project_id"] for row in rows}
+
+
+def is_project_bookmarked(student_id, project_id):
+    """
+    Check if a specific project is bookmarked by a student.
+    """
+    if not student_id or not project_id:
+        return False
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT 1
+        FROM saved_projects
+        WHERE student_id = ? AND project_id = ?
+        LIMIT 1
+    """, (int(student_id), int(project_id)))
+
+    row = cursor.fetchone()
+    connection.close()
+
+    return row is not None

@@ -99,6 +99,10 @@
                         History
                     </a>
 
+                    <a href="{{ url_for('auth.saved_projects') }}">
+                        Saved Projects
+                    </a>
+
                     <div class="nav-student-profile">
                         <span class="student-user-pill" title="{{ session.get('student_email') }}">
                             👤 {{ session.get('student_name') }}
@@ -406,6 +410,9 @@
                     </a>
                     <a href="{{ url_for('auth.history') }}">
                         My Analysis History
+                    </a>
+                    <a href="{{ url_for('auth.saved_projects') }}">
+                        Saved Projects
                     </a>
                 {% else %}
                     <a href="{{ url_for('auth.login') }}">

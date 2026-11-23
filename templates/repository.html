@@ -32,8 +32,34 @@
 
         <article class="project-card">
 
-            <div class="project-number">
-                PROJECT #{{ project.id }}
+            <div class="project-card-top-row">
+
+                <div class="project-number">
+                    PROJECT #{{ project.id }}
+                </div>
+
+                <div class="bookmark-action">
+                    {% if session.get('student_id') %}
+                        {% if project.id in bookmarked_ids %}
+                            <form action="{{ url_for('auth.unbookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
+                                <button type="submit" class="btn-bookmark btn-bookmark-active" title="Remove from Saved Projects">
+                                    ★ Saved
+                                </button>
+                            </form>
+                        {% else %}
+                            <form action="{{ url_for('auth.bookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
+                                <button type="submit" class="btn-bookmark" title="Bookmark this project">
+                                    ☆ Save
+                                </button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('auth.login', next=url_for('views.repository')) }}" class="btn-bookmark" title="Sign in to save this project">
+                            ☆ Save
+                        </a>
+                    {% endif %}
+                </div>
+
             </div>
 
             <h2>

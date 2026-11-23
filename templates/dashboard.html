@@ -32,6 +32,10 @@
                 ✦ Start New Analysis
             </a>
 
+            <a href="{{ url_for('auth.saved_projects') }}" class="btn btn-secondary">
+                ⭐ Saved Projects ({{ stats.saved_count }})
+            </a>
+
             <a href="{{ url_for('auth.history') }}" class="btn btn-secondary">
                 View Full History →
             </a>
@@ -111,6 +115,24 @@
 
             <div class="metric-desc">
                 High novelty and differentiation
+            </div>
+
+        </div>
+
+        <!-- SAVED PROJECTS COUNT -->
+        <div class="metric-card metric-card-saved">
+
+            <div class="metric-card-header">
+                <span class="metric-icon">⭐</span>
+                <span class="metric-label">SAVED PROJECTS</span>
+            </div>
+
+            <div class="metric-value text-primary">
+                {{ stats.saved_count }}
+            </div>
+
+            <div class="metric-desc">
+                Bookmarked reference projects
             </div>
 
         </div>

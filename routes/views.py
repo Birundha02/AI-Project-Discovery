@@ -3,7 +3,8 @@ from flask import (
     render_template,
     request,
     redirect,
-    url_for
+    url_for,
+    session
 )
 
 from database.models import (
@@ -23,6 +24,10 @@ from database.complaint_models import (
 
 from database.industry_models import (
     get_all_industries
+)
+
+from database.student_models import (
+    get_student_bookmarked_project_ids
 )
 
 from ai.similarity_engine import (
@@ -45,9 +50,17 @@ def repository():
 
     projects = get_all_projects()
 
+    student_id = session.get("student_id")
+    bookmarked_ids = (
+        get_student_bookmarked_project_ids(student_id)
+        if student_id
+        else set()
+    )
+
     return render_template(
         "repository.html",
-        projects=projects
+        projects=projects,
+        bookmarked_ids=bookmarked_ids
     )
 
 

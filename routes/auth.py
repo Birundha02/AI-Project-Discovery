@@ -8,7 +8,8 @@ from flask import (
     redirect,
     url_for,
     session,
-    abort
+    abort,
+    jsonify
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -18,7 +19,10 @@ from database.student_models import (
     get_student_by_id,
     get_student_analyses,
     get_student_analysis_by_id,
-    get_student_dashboard_stats
+    get_student_dashboard_stats,
+    add_bookmark,
+    remove_bookmark,
+    get_saved_projects_by_student
 )
 
 
@@ -260,3 +264,63 @@ def view_history_detail(analysis_id):
         analysis_risk=analysis["risk_level"],
         analysis_score=analysis["hybrid_score"]
     )
+
+
+# ==========================================
+# SAVED PROJECTS (BOOKMARKS)
+# ==========================================
+
+@auth.route("/saved-projects")
+@login_required
+def saved_projects():
+    """
+    Display all bookmarked projects for the currently logged-in student.
+    Unauthenticated users are automatically redirected to /login by @login_required.
+    """
+    student_id = session["student_id"]
+    projects = get_saved_projects_by_student(student_id)
+
+    return render_template(
+        "saved_projects.html",
+        projects=projects
+    )
+
+
+@auth.route("/bookmark/<int:project_id>", methods=["POST"])
+def bookmark_project(project_id):
+    """
+    Bookmark a project for the logged-in student.
+    Redirects unauthenticated users to login with return target.
+    """
+    if not session.get("student_id"):
+        return redirect(url_for("auth.login", next=url_for("views.repository")))
+
+    student_id = session["student_id"]
+    success = add_bookmark(student_id, project_id)
+
+    # Support AJAX if called asynchronously
+    if request.is_json or request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return jsonify({"success": success, "bookmarked": True, "project_id": project_id})
+
+    # Fallback to referrer or repository page
+    return redirect(request.referrer or url_for("views.repository"))
+
+
+@auth.route("/bookmark/remove/<int:project_id>", methods=["POST"])
+def unbookmark_project(project_id):
+    """
+    Remove a bookmark for the logged-in student.
+    Only allows removing bookmarks belonging to the current session student.
+    """
+    if not session.get("student_id"):
+        return redirect(url_for("auth.login"))
+
+    student_id = session["student_id"]
+    success = remove_bookmark(student_id, project_id)
+
+    # Support AJAX if called asynchronously
+    if request.is_json or request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return jsonify({"success": success, "bookmarked": False, "project_id": project_id})
+
+    # Fallback to referrer or saved projects page
+    return redirect(request.referrer or url_for("auth.saved_projects"))

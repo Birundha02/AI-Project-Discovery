@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Add New Project | Project Discovery AI{% endblock %}
+{% block page_context %}Discovery · Add Repository Project{% endblock %}
 
 {% block content %}
 
@@ -8,80 +9,54 @@
 
     <!-- PAGE HEADER -->
     <section class="submit-hero">
-
         <div>
             <div class="results-eyebrow">
-                ✦ PROJECT REPOSITORY
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+                Project Repository
             </div>
 
-            <h1>
-                Add a New <span>Project</span>
-            </h1>
+            <h1>Add a New <span>Project</span></h1>
 
             <p>
-                Add an academic project to the repository so the
-                discovery system can use it for future similarity analysis.
+                Register an academic project in the repository so the AI engine can index it
+                for future similarity comparisons and research discovery.
             </p>
         </div>
 
-        <a
-            href="{{ url_for('views.repository') }}"
-            class="btn btn-secondary"
-        >
+        <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
             ← Repository
         </a>
-
     </section>
-
 
     <!-- MAIN CONTENT -->
     <div class="submit-layout">
 
         <!-- FORM -->
         <section class="project-form-card">
-
             <div class="form-card-header">
-
                 <div class="form-card-icon">
-                    ✦
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
                 </div>
-
                 <div>
-                    <span class="small-eyebrow">
-                        PROJECT DETAILS
-                    </span>
-
-                    <h2>
-                        Project Information
-                    </h2>
-
-                    <p>
-                        Provide clear and accurate information
-                        about your academic project.
-                    </p>
+                    <span class="small-eyebrow">Project Details</span>
+                    <h2>Project Information</h2>
+                    <p>Provide clear, accurate details about the academic project.</p>
                 </div>
-
             </div>
 
-
             {% if error %}
-
                 <div class="alert alert-error">
-                    {{ error }}
+                    <span>{{ error }}</span>
                 </div>
-
             {% endif %}
 
-
             <form method="POST">
-
-                <!-- TITLE -->
                 <div class="form-group">
-
-                    <label for="title">
-                        Project Title
-                    </label>
-
+                    <label for="title">Project Title</label>
                     <input
                         type="text"
                         id="title"
@@ -89,43 +64,22 @@
                         placeholder="e.g. AI-Based Student Attendance System"
                         required
                     >
-
-                    <small class="field-help">
-                        Use a clear and specific title for your project.
-                    </small>
-
+                    <small class="field-help">Use a clear and specific title for your project.</small>
                 </div>
 
-
-                <!-- DESCRIPTION -->
                 <div class="form-group">
-
-                    <label for="description">
-                        Project Description
-                    </label>
-
+                    <label for="description">Project Description</label>
                     <textarea
                         id="description"
                         name="description"
                         placeholder="Describe the problem, proposed solution, main features, and purpose of your project..."
                         required
                     ></textarea>
-
-                    <small class="field-help">
-                        A detailed description helps the AI system
-                        perform more meaningful semantic comparisons.
-                    </small>
-
+                    <small class="field-help">A detailed description enables more informative semantic comparisons.</small>
                 </div>
 
-
-                <!-- DOMAIN -->
                 <div class="form-group">
-
-                    <label for="domain">
-                        Project Domain
-                    </label>
-
+                    <label for="domain">Project Domain</label>
                     <input
                         type="text"
                         id="domain"
@@ -133,21 +87,11 @@
                         placeholder="e.g. Artificial Intelligence"
                         required
                     >
-
-                    <small class="field-help">
-                        Enter the primary domain or application area.
-                    </small>
-
+                    <small class="field-help">Enter the primary domain or application area.</small>
                 </div>
 
-
-                <!-- TECHNOLOGIES -->
                 <div class="form-group">
-
-                    <label for="technologies">
-                        Technologies Used
-                    </label>
-
+                    <label for="technologies">Technologies Used</label>
                     <input
                         type="text"
                         id="technologies"
@@ -155,151 +99,67 @@
                         placeholder="e.g. Python, Flask, Machine Learning"
                         required
                     >
-
-                    <small class="field-help">
-                        Separate multiple technologies using commas.
-                    </small>
-
+                    <small class="field-help">Separate multiple technologies using commas.</small>
                 </div>
 
-
-                <!-- BUTTONS -->
                 <div class="form-submit-row">
-
-                    <a
-                        href="{{ url_for('views.repository') }}"
-                        class="btn btn-secondary"
-                    >
-                        Cancel
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                    >
-                        ✦ Add Project
-                    </button>
-
+                    <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">+ Add Project</button>
                 </div>
-
             </form>
-
         </section>
-
 
         <!-- RIGHT SIDEBAR -->
         <aside class="submission-info">
-
-
-            <!-- HOW IT WORKS -->
             <div class="submit-info-card">
-
                 <div class="info-card-icon">
-                    ◈
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                    </svg>
                 </div>
 
-                <span class="small-eyebrow">
-                    HOW IT WORKS
-                </span>
-
-                <h2>
-                    What happens after you add a project?
-                </h2>
-
+                <span class="small-eyebrow eyebrow-cyan">How It Works</span>
+                <h2>What happens after you add a project?</h2>
 
                 <div class="process-list">
-
                     <div class="process-item">
-
-                        <div class="process-number">
-                            01
-                        </div>
-
+                        <div class="process-number">01</div>
                         <div>
                             <h3>Store</h3>
-
-                            <p>
-                                Your project is added to the
-                                academic project repository.
-                            </p>
+                            <p>Your project record is persisted in the academic repository database.</p>
                         </div>
-
                     </div>
-
-
                     <div class="process-line"></div>
-
-
                     <div class="process-item">
-
-                        <div class="process-number">
-                            02
-                        </div>
-
+                        <div class="process-number">02</div>
                         <div>
                             <h3>Index</h3>
-
-                            <p>
-                                The project is added to the AI
-                                similarity search index.
-                            </p>
+                            <p>The SBERT embedding and FAISS similarity index refresh automatically.</p>
                         </div>
-
                     </div>
-
-
                     <div class="process-line"></div>
-
-
                     <div class="process-item">
-
-                        <div class="process-number">
-                            03
-                        </div>
-
+                        <div class="process-number">03</div>
                         <div>
                             <h3>Compare</h3>
-
-                            <p>
-                                Future submissions can be compared
-                                against this project.
-                            </p>
+                            <p>Future student proposals can benchmark against this project.</p>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
 
-
-            <!-- AI TIP -->
             <div class="submit-tip-card">
-
                 <div class="tip-icon">
-                    ✦
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
                 </div>
-
                 <div>
-
-                    <span class="small-eyebrow">
-                        AI TIP
-                    </span>
-
-                    <h3>
-                        Be descriptive
-                    </h3>
-
-                    <p>
-                        Include the project's purpose, key features,
-                        domain and technologies to get more informative
-                        similarity results.
-                    </p>
-
+                    <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">AI Tip</span>
+                    <h3>Be descriptive</h3>
+                    <p>Include objectives, key features, domain, and stack to improve vector accuracy.</p>
                 </div>
-
             </div>
-
         </aside>
 
     </div>

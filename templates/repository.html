@@ -1,134 +1,224 @@
 {% extends "base.html" %}
 
 {% block title %}Project Repository | Project Discovery AI{% endblock %}
+{% block page_context %}Discovery · Project Repository{% endblock %}
 
 {% block content %}
 
 <section class="page-header">
-
     <div>
-        <h1>Project Repository</h1>
-
-        <p>
-            Browse previously stored academic projects
-            used by the discovery system.
-        </p>
+        <div class="results-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Indexed Archive
+        </div>
+        <h1>Project <span>Repository</span></h1>
+        <p>Browse stored academic projects indexed by the AI similarity and discovery engine.</p>
     </div>
 
     <a href="/repository/add" class="btn btn-primary">
         + Add New Project
     </a>
-
 </section>
-
 
 <section class="repository-section">
-
     {% if projects %}
 
-    <div class="repository-grid">
-
-        {% for project in projects %}
-
-        <article class="project-card">
-
-            <div class="project-card-top-row">
-
-                <div class="project-number">
-                    PROJECT #{{ project.id }}
-                </div>
-
-                <div class="bookmark-action">
-                    {% if session.get('student_id') %}
-                        {% if project.id in bookmarked_ids %}
-                            <form action="{{ url_for('auth.unbookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
-                                <button type="submit" class="btn-bookmark btn-bookmark-active" title="Remove from Saved Projects">
-                                    ★ Saved
-                                </button>
-                            </form>
-                        {% else %}
-                            <form action="{{ url_for('auth.bookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
-                                <button type="submit" class="btn-bookmark" title="Bookmark this project">
-                                    ☆ Save
-                                </button>
-                            </form>
-                        {% endif %}
-                    {% else %}
-                        <a href="{{ url_for('auth.login', next=url_for('views.repository')) }}" class="btn-bookmark" title="Sign in to save this project">
-                            ☆ Save
-                        </a>
-                    {% endif %}
-                </div>
-
+        <!-- Filter Bar -->
+        <div class="repo-filter-bar">
+            <div class="repo-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="repoSearchInput" placeholder="Filter by title, domain, or technology..." aria-label="Filter projects">
             </div>
-
-            <h2>
-                {{ project.title }}
-            </h2>
-
-            <p class="description">
-                {{ project.description }}
-            </p>
-
-
-            <div class="project-detail">
-
-                <strong>Domain</strong>
-
-                <span>
-                    {{ project.domain }}
-                </span>
-
-            </div>
-
-
-            <div class="project-detail technologies-section">
-
-                <strong>Technologies</strong>
-
-                <div class="technology-tags">
-
-                    {% for technology in project.technologies.split(",") %}
-
-                        <span class="tag">
-                            {{ technology.strip() }}
-                        </span>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-        </article>
-
-        {% endfor %}
-
-    </div>
-
-    {% else %}
-
-    <div class="card empty-state">
-
-        <div class="empty-icon">
-            📂
+            <span class="repo-count-pill">
+                Showing <strong id="repoVisibleCount">{{ projects|length }}</strong> of {{ projects|length }} projects
+            </span>
         </div>
 
-        <h2>No Projects Found</h2>
+        <div class="repository-grid" id="repositoryGrid">
+            {% for project in projects %}
+            <article class="project-card"
+                     data-search="{{ (project.title ~ ' ' ~ project.domain ~ ' ' ~ project.technologies ~ ' ' ~ project.description)|lower }}"
+                     data-id="{{ project.id }}"
+                     data-title="{{ project.title }}"
+                     data-domain="{{ project.domain }}"
+                     data-description="{{ project.description }}"
+                     data-technologies="{{ project.technologies }}">
 
-        <p>
-            There are currently no projects in the repository.
-            Add your first academic project to get started.
-        </p>
+                <div class="project-card-top-row">
+                    <div class="project-number">PROJECT #{{ project.id }}</div>
 
-        <a href="/repository/add" class="btn btn-primary">
-            + Add New Project
-        </a>
+                    <div class="bookmark-action">
+                        {% if session.get('student_id') %}
+                            {% if project.id in bookmarked_ids %}
+                                <form action="{{ url_for('auth.unbookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
+                                    <button type="submit" class="btn-bookmark btn-bookmark-active" title="Remove from Saved Projects">
+                                        ★ Saved
+                                    </button>
+                                </form>
+                            {% else %}
+                                <form action="{{ url_for('auth.bookmark_project', project_id=project.id) }}" method="POST" class="bookmark-form">
+                                    <button type="submit" class="btn-bookmark" title="Bookmark this project">
+                                        ☆ Save
+                                    </button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ url_for('auth.login', next=url_for('views.repository')) }}" class="btn-bookmark" title="Sign in to save this project">
+                                ☆ Save
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
 
-    </div>
+                <h2>{{ project.title }}</h2>
 
+                <p class="description">{{ project.description }}</p>
+
+                <div class="project-detail">
+                    <strong>Domain</strong>
+                    <span class="tag tag-accent">{{ project.domain }}</span>
+                </div>
+
+                <div class="project-detail technologies-section">
+                    <strong>Technologies</strong>
+                    <div class="technology-tags">
+                        {% for technology in project.technologies.split(",") %}
+                            <span class="tag">{{ technology.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="project-card-footer">
+                    <button type="button" class="btn btn-secondary btn-sm view-details-btn">
+                        View Details →
+                    </button>
+                    <a href="{{ url_for('similarity') }}" class="btn btn-ghost btn-sm">
+                        Compare Idea
+                    </a>
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+            </div>
+            <h2>No Projects Found</h2>
+            <p>There are currently no projects in the repository. Add your first academic project to get started.</p>
+            <a href="/repository/add" class="btn btn-primary">+ Add New Project</a>
+        </div>
     {% endif %}
-
 </section>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal-overlay" id="projectDetailsModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="project-number" id="modalProjectId">PROJECT #</span>
+                <h2 id="modalProjectTitle">Project Title</h2>
+            </div>
+            <button type="button" class="modal-close-btn" id="closeProjectModal" aria-label="Close project details">×</button>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-label">Domain</div>
+            <span class="tag tag-accent" id="modalProjectDomain">Domain</span>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-label">Project Description</div>
+            <p class="modal-description" id="modalProjectDescription"></p>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-label">Technologies &amp; Stack</div>
+            <div class="technology-tags" id="modalProjectTechnologies"></div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="modalCloseFooterBtn">Close</button>
+            <a href="{{ url_for('similarity') }}" class="btn btn-primary btn-sm">Check Similarity Against Archive →</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("repoSearchInput");
+    const visibleCount = document.getElementById("repoVisibleCount");
+    const cards = document.querySelectorAll("#repositoryGrid .project-card");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            const q = searchInput.value.trim().toLowerCase();
+            let count = 0;
+            cards.forEach(card => {
+                const match = !q || (card.dataset.search || "").includes(q);
+                card.style.display = match ? "" : "none";
+                if (match) count++;
+            });
+            if (visibleCount) visibleCount.textContent = count;
+        });
+    }
+
+    const modal = document.getElementById("projectDetailsModal");
+    const closeBtn = document.getElementById("closeProjectModal");
+    const closeFooterBtn = document.getElementById("modalCloseFooterBtn");
+    const modalId = document.getElementById("modalProjectId");
+    const modalTitle = document.getElementById("modalProjectTitle");
+    const modalDomain = document.getElementById("modalProjectDomain");
+    const modalDesc = document.getElementById("modalProjectDescription");
+    const modalTechs = document.getElementById("modalProjectTechnologies");
+
+    function closeModal() {
+        if (modal) modal.classList.remove("active");
+    }
+
+    document.querySelectorAll(".view-details-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const card = btn.closest(".project-card");
+            if (!card || !modal) return;
+            modalId.textContent = "PROJECT #" + card.dataset.id;
+            modalTitle.textContent = card.dataset.title;
+            modalDomain.textContent = card.dataset.domain;
+            modalDesc.textContent = card.dataset.description;
+
+            modalTechs.innerHTML = "";
+            (card.dataset.technologies || "").split(",").forEach(t => {
+                const trimmed = t.trim();
+                if (trimmed) {
+                    const span = document.createElement("span");
+                    span.className = "tag";
+                    span.textContent = trimmed;
+                    modalTechs.appendChild(span);
+                }
+            });
+
+            modal.classList.add("active");
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (closeFooterBtn) closeFooterBtn.addEventListener("click", closeModal);
+    if (modal) {
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeModal();
+        });
+    }
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+    });
+});
+</script>
 
 {% endblock %}

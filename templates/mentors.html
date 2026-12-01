@@ -1,330 +1,154 @@
 {% extends "base.html" %}
 
 {% block title %}Mentors | Project Discovery AI{% endblock %}
+{% block page_context %}Ecosystem · Mentor Directory{% endblock %}
 
 {% block content %}
 
 <div class="mentors-page">
 
-    <!-- =====================================================
-         PAGE HEADER
-         ===================================================== -->
-
+    <!-- PAGE HEADER -->
     <section class="mentors-hero">
-
         <div>
-
             <div class="results-eyebrow">
-                ✦ MENTOR NETWORK
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                </svg>
+                Mentor Network
             </div>
 
-            <h1>
-                Find the Right
-                <span>Mentor</span>
-            </h1>
+            <h1>Find the Right <span>Mentor</span></h1>
 
             <p>
-                Connect with mentors who can provide guidance,
-                feedback and support for your academic project.
+                Connect with faculty and domain mentors who can provide architecture review,
+                guidance, and feedback for your academic project.
             </p>
-
         </div>
 
         <div class="mentor-header-badge">
-            <span class="mentor-header-icon">👨‍🏫</span>
-
+            <span class="mentor-header-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
             <div>
-                <strong>
-                    Academic Guidance
-                </strong>
-
-                <small>
-                    Project support network
-                </small>
+                <strong>Academic Guidance</strong>
+                <small>Project support network</small>
             </div>
         </div>
-
     </section>
-
 
     {% if mentors %}
 
-        <!-- =================================================
-             MENTOR SUMMARY
-             ================================================= -->
-
+        <!-- MENTOR SUMMARY -->
         <section class="mentor-summary">
-
             <div class="summary-item">
-
                 <div class="summary-icon">
-                    👥
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    </svg>
                 </div>
-
                 <div>
-                    <strong>
-                        {{ mentors|length }}
-                    </strong>
-
-                    <span>
-                        Mentors Available
-                    </span>
+                    <strong class="tabular-nums">{{ mentors|length }}</strong>
+                    <span>Mentors Available</span>
                 </div>
-
             </div>
-
 
             <div class="summary-divider"></div>
 
-
             <div class="summary-text">
-
-                <span class="small-eyebrow">
-                    GET GUIDANCE
-                </span>
-
-                <p>
-                    Explore mentor expertise and request
-                    support for your project.
-                </p>
-
+                <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">Get Guidance</span>
+                <p>Explore mentor expertise and department alignment, then submit a mentorship request.</p>
             </div>
-
         </section>
 
-
-        <!-- =================================================
-             MENTOR GRID
-             ================================================= -->
-
+        <!-- MENTOR GRID -->
         <section class="mentor-section">
-
             <div class="section-heading-row">
-
                 <div>
-
-                    <div class="small-eyebrow">
-                        AVAILABLE MENTORS
-                    </div>
-
-                    <h2>
-                        Choose a Mentor
-                    </h2>
-
+                    <div class="small-eyebrow">Available Mentors</div>
+                    <h2>Choose a Mentor</h2>
                 </div>
-
             </div>
-
 
             <div class="mentor-grid">
-
                 {% for mentor in mentors %}
-
                 <article class="mentor-card">
-
-                    <!-- Decorative top -->
-
-                    <div class="mentor-card-glow"></div>
-
-
-                    <!-- Profile -->
-
                     <div class="mentor-profile">
-
-                        <div class="mentor-avatar">
-                            👨‍🏫
-                        </div>
-
-                        <div class="mentor-status">
-                            Available
-                        </div>
-
+                        <div class="mentor-avatar">{{ (mentor["name"][:1])|upper }}</div>
+                        <div class="mentor-status">● Available</div>
                     </div>
 
-
-                    <!-- Name -->
-
-                    <h2>
-                        {{ mentor["name"] }}
-                    </h2>
-
-
-                    <!-- Expertise -->
+                    <h2>{{ mentor["name"] }}</h2>
 
                     <div class="mentor-expertise">
-
-                        <span class="mentor-label">
-                            EXPERTISE
-                        </span>
-
-                        <div class="expertise-text">
-                            {{ mentor["expertise"] }}
-                        </div>
-
+                        <span class="mentor-label">EXPERTISE</span>
+                        <div class="expertise-text">{{ mentor["expertise"] }}</div>
                     </div>
-
-
-                    <!-- Details -->
 
                     <div class="mentor-details">
-
                         <div class="mentor-detail">
-
-                            <span class="detail-icon">
-                                ◉
-                            </span>
-
+                            <span class="detail-icon">◈</span>
                             <div>
-
-                                <small>
-                                    DEPARTMENT
-                                </small>
-
-                                <strong>
-                                    {{ mentor["department"] }}
-                                </strong>
-
+                                <small>DEPARTMENT</small>
+                                <strong>{{ mentor["department"] }}</strong>
                             </div>
-
                         </div>
 
-
                         <div class="mentor-detail">
-
-                            <span class="detail-icon">
-                                @
-                            </span>
-
+                            <span class="detail-icon">@</span>
                             <div>
-
-                                <small>
-                                    EMAIL
-                                </small>
-
-                                <strong>
-                                    {{ mentor["email"] }}
-                                </strong>
-
+                                <small>EMAIL</small>
+                                <strong>{{ mentor["email"] }}</strong>
                             </div>
-
                         </div>
-
                     </div>
 
-
-                    <!-- CTA -->
-
-                    <a
-                        href="/mentors/{{ mentor['id'] }}/request"
-                        class="mentor-request-btn"
-                    >
-
-                        <span>
-                            Request Mentorship
-                        </span>
-
-                        <span class="mentor-arrow">
-                            →
-                        </span>
-
+                    <a href="/mentors/{{ mentor['id'] }}/request" class="mentor-request-btn">
+                        <span>Request Mentorship</span>
+                        <span class="mentor-arrow">→</span>
                     </a>
-
                 </article>
-
                 {% endfor %}
-
             </div>
-
         </section>
 
+        <!-- BOTTOM GUIDANCE -->
+        <section class="mentor-help">
+            <div style="display:flex; align-items:center; gap:16px; flex:1; min-width:240px;">
+                <div class="mentor-help-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">Need Help?</span>
+                    <h2>Not sure which mentor to choose?</h2>
+                    <p>Run a similarity check first so you can share clear innovation gaps in your mentorship request.</p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('similarity') }}" class="btn btn-secondary">
+                Analyze Your Project →
+            </a>
+        </section>
 
     {% else %}
-
-        <!-- =================================================
-             EMPTY STATE
-             ================================================= -->
-
         <section class="mentor-empty">
-
             <div class="empty-mentor-icon">
-                👨‍🏫
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                </svg>
             </div>
-
-            <div class="small-eyebrow">
-                MENTOR NETWORK
-            </div>
-
-            <h2>
-                No Mentors Available
-            </h2>
-
-            <p>
-                There are currently no mentors registered
-                in the system.
-            </p>
-
-            <a
-                href="/"
-                class="btn btn-primary"
-            >
-                ← Back to Home
-            </a>
-
+            <div class="small-eyebrow">Mentor Network</div>
+            <h2>No Mentors Available</h2>
+            <p>There are currently no mentors registered in the system.</p>
+            <a href="/" class="btn btn-primary">← Back to Home</a>
         </section>
-
     {% endif %}
-
-
-    <!-- =====================================================
-         BOTTOM GUIDANCE
-         ===================================================== -->
-
-    {% if mentors %}
-
-    <section class="mentor-help">
-
-        <div class="mentor-help-icon">
-            ✦
-        </div>
-
-        <div>
-
-            <span class="small-eyebrow">
-                NEED HELP?
-            </span>
-
-            <h2>
-                Not sure which mentor to choose?
-            </h2>
-
-            <p>
-                Review each mentor's expertise and department,
-                then choose the one that best matches your project.
-            </p>
-
-        </div>
-
-        <a
-            href="{{ url_for('similarity') }}"
-            class="btn btn-secondary"
-        >
-            Analyze Your Project
-        </a>
-
-    </section>
-
-    {% endif %}
-
 
     <div class="mentor-bottom-action">
-
-        <a
-            href="/"
-            class="btn btn-secondary"
-        >
-            ← Back to Home
-        </a>
-
+        <a href="/" class="btn btn-secondary">← Back to Home</a>
     </div>
 
 </div>

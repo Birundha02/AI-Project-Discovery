@@ -1,850 +1,546 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Project Discovery AI{% endblock %}</title>
 
-    <title>
-        {% block title %}Project Discovery AI{% endblock %}
-    </title>
-
-    <!-- Prevent theme flash while loading -->
+    <!-- Prevent theme flash: Midnight Intelligence (dark) is default -->
     <script>
         (function () {
-            const savedTheme = localStorage.getItem("theme");
-
-            if (savedTheme === "dark") {
+            var savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light") {
+                document.documentElement.setAttribute("data-theme", "light");
+            } else if (savedTheme === "system") {
+                var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+                document.documentElement.setAttribute("data-theme", prefersLight ? "light" : "dark");
+            } else {
                 document.documentElement.setAttribute("data-theme", "dark");
             }
-            else if (savedTheme === "light") {
-                document.documentElement.setAttribute("data-theme", "light");
-            }
-            else {
-                const prefersDark =
-                    window.matchMedia &&
-                    window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-                if (prefersDark) {
-                    document.documentElement.setAttribute("data-theme", "dark");
-                }
+            var savedFontSize = localStorage.getItem("fontSize");
+            if (savedFontSize === "small") {
+                document.documentElement.classList.add("font-small");
+            } else if (savedFontSize === "large") {
+                document.documentElement.classList.add("font-large");
+            } else {
+                document.documentElement.classList.add("font-medium");
             }
         })();
     </script>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-
 <body>
+    <div class="app-shell">
 
-    <!-- =========================================
-         NAVIGATION
-         ========================================= -->
+        <!-- Mobile Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <nav class="navbar">
+        <!-- =========================================
+             SIDEBAR NAVIGATION
+             ========================================= -->
+        <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
 
-        <div class="nav-container">
-
-
-            <!-- Brand -->
-
-            <a href="{{ url_for('home') }}" class="brand">
-
-                <span class="brand-icon">
-                    ✦
-                </span>
-
-                <span>
-                    Project Discovery AI
-                </span>
-
-            </a>
-
-
-            <!-- Navigation Links -->
-
-            <div class="nav-links">
-
-                <a href="{{ url_for('home') }}">
-                    Home
+            <div class="sidebar-header">
+                <a href="{{ url_for('home') }}" class="brand">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span>Project Discovery AI</span>
+                        <span class="brand-sub">Research Intelligence</span>
+                    </span>
                 </a>
 
-                <a href="{{ url_for('similarity') }}">
-                    Similarity Checker
-                </a>
+                <button type="button" class="sidebar-close-btn" id="sidebarClose" aria-label="Close navigation">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
 
-                <a href="{{ url_for('views.repository') }}">
-                    Repository
-                </a>
+            <nav class="sidebar-nav">
 
-                <a href="{{ url_for('views.mentors') }}">
-                    Mentors
-                </a>
+                <!-- Discovery Group -->
+                <div>
+                    <div class="nav-group-label">Discovery</div>
+                    <div class="nav-list">
+                        <a href="{{ url_for('home') }}" class="nav-item {% if request.path == '/' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                            <span>Home</span>
+                        </a>
 
-                <a href="{{ url_for('views.industries') }}">
-                    Industries
-                </a>
+                        <a href="{{ url_for('similarity') }}" class="nav-item {% if request.path.startswith('/similarity') %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <span>Similarity Checker</span>
+                        </a>
 
+                        <a href="{{ url_for('views.repository') }}" class="nav-item {% if request.path == '/repository' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Project Repository</span>
+                        </a>
+
+                        <a href="{{ url_for('views.add_new_project') }}" class="nav-item {% if request.path == '/repository/add' %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                            </svg>
+                            <span>Add Project</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Student Workspace Group -->
+                <div>
+                    <div class="nav-group-label">Student Workspace</div>
+                    <div class="nav-list">
+                        {% if session.get('student_id') %}
+                            <a href="{{ url_for('auth.dashboard') }}" class="nav-item {% if request.path.startswith('/dashboard') %}active{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+                                <span>Dashboard</span>
+                            </a>
+
+                            <a href="{{ url_for('auth.history') }}" class="nav-item {% if request.path.startswith('/history') %}active{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <span>Analysis History</span>
+                            </a>
+
+                            <a href="{{ url_for('auth.saved_projects') }}" class="nav-item {% if request.path.startswith('/saved-projects') %}active{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <span>Saved Projects</span>
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('auth.login') }}" class="nav-item {% if request.path.startswith('/login') %}active{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+                                </svg>
+                                <span>Student Login</span>
+                            </a>
+
+                            <a href="{{ url_for('auth.register') }}" class="nav-item {% if request.path.startswith('/register') %}active{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                                <span>Register</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Research Ecosystem Group -->
+                <div>
+                    <div class="nav-group-label">Ecosystem</div>
+                    <div class="nav-list">
+                        <a href="{{ url_for('views.mentors') }}" class="nav-item {% if request.path.startswith('/mentors') %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <span>Mentor Directory</span>
+                        </a>
+
+                        <a href="{{ url_for('views.industries') }}" class="nav-item {% if request.path.startswith('/industries') %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/>
+                            </svg>
+                            <span>Industry Suggestions</span>
+                        </a>
+
+                        <a href="{{ url_for('views.public_problems') }}" class="nav-item {% if request.path.startswith('/problems') %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span>Public Problems</span>
+                        </a>
+
+                        <a href="{{ url_for('views.complaint_box') }}" class="nav-item {% if request.path.startswith('/complaint-box') %}active{% endif %}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Complaint Box</span>
+                        </a>
+                    </div>
+                </div>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
                 {% if session.get('student_id') %}
-                    <a href="{{ url_for('auth.dashboard') }}">
-                        Dashboard
-                    </a>
-
-                    <a href="{{ url_for('auth.history') }}">
-                        History
-                    </a>
-
-                    <a href="{{ url_for('auth.saved_projects') }}">
-                        Saved Projects
-                    </a>
-
-                    <div class="nav-student-profile">
-                        <span class="student-user-pill" title="{{ session.get('student_email') }}">
-                            👤 {{ session.get('student_name') }}
-                        </span>
-                        <a href="{{ url_for('auth.logout') }}" class="nav-link-logout" title="Sign out">
-                            Logout
+                    <div class="sidebar-user-card">
+                        <div class="sidebar-user-avatar">
+                            {{ (session.get('student_name', 'S')[:1])|upper }}
+                        </div>
+                        <div class="sidebar-user-meta">
+                            <div class="sidebar-user-name">{{ session.get('student_name') }}</div>
+                            <div class="sidebar-user-email" title="{{ session.get('student_email') }}">{{ session.get('student_email') }}</div>
+                        </div>
+                        <a href="{{ url_for('auth.logout') }}" class="sidebar-logout-btn" title="Sign out" aria-label="Sign out">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
                         </a>
                     </div>
                 {% else %}
-                    <a href="{{ url_for('auth.login') }}">
-                        Login
-                    </a>
-
-                    <a href="{{ url_for('auth.register') }}" class="btn-nav-register">
-                        Register
-                    </a>
+                    <div class="sidebar-auth-actions">
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-sm">Login</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Register</a>
+                    </div>
                 {% endif %}
+            </div>
 
+        </aside>
 
-                <!-- Settings -->
+        <!-- =========================================
+             MAIN WORKSPACE COLUMN
+             ========================================= -->
+        <div class="main-area">
 
-                <div class="settings-wrapper">
-
-                    <button
-                        type="button"
-                        class="settings-button"
-                        id="settingsButton"
-                        aria-label="Open settings"
-                        title="Settings">
-
-                        ⚙️
-
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="sidebarToggle" aria-label="Open navigation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
                     </button>
 
-
-                    <!-- Settings Panel -->
-
-                    <div
-                        class="settings-panel"
-                        id="settingsPanel">
-
-
-                        <!-- Header -->
-
-                        <div class="settings-header">
-
-                            <h3>
-                                Settings
-                            </h3>
-
-                            <button
-                                type="button"
-                                class="settings-close"
-                                id="settingsClose"
-                                aria-label="Close settings">
-
-                                ×
-
-                            </button>
-
-                        </div>
-
-
-                        <!-- Appearance -->
-
-                        <div class="settings-section">
-
-                            <div class="settings-section-title">
-                                Appearance
-                            </div>
-
-
-                            <div class="theme-options">
-
-                                <button
-                                    type="button"
-                                    class="theme-option"
-                                    data-theme-choice="light">
-
-                                    ☀️
-                                    <br>
-                                    Light
-
-                                </button>
-
-
-                                <button
-                                    type="button"
-                                    class="theme-option"
-                                    data-theme-choice="dark">
-
-                                    🌙
-                                    <br>
-                                    Dark
-
-                                </button>
-
-
-                                <button
-                                    type="button"
-                                    class="theme-option"
-                                    data-theme-choice="system">
-
-                                    🌓
-                                    <br>
-                                    System
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Font Size -->
-
-                        <div class="settings-section">
-
-                            <div class="settings-section-title">
-                                Font Size
-                            </div>
-
-
-                            <div class="font-options">
-
-                                <button
-                                    type="button"
-                                    class="font-option"
-                                    data-font-size="small">
-
-                                    Small
-
-                                </button>
-
-
-                                <button
-                                    type="button"
-                                    class="font-option"
-                                    data-font-size="medium">
-
-                                    Medium
-
-                                </button>
-
-
-                                <button
-                                    type="button"
-                                    class="font-option"
-                                    data-font-size="large">
-
-                                    Large
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Interface -->
-
-                        <div class="settings-section">
-
-                            <div class="settings-section-title">
-                                Interface
-                            </div>
-
-
-                            <!-- Animations -->
-
-                            <div class="setting-row">
-
-                                <span class="setting-label">
-                                    Animations
-                                </span>
-
-
-                                <label class="toggle">
-
-                                    <input
-                                        type="checkbox"
-                                        id="animationsToggle"
-                                        checked>
-
-                                    <span class="toggle-slider"></span>
-
-                                </label>
-
-                            </div>
-
-
-                            <!-- High Contrast -->
-
-                            <div class="setting-row">
-
-                                <span class="setting-label">
-                                    High Contrast
-                                </span>
-
-
-                                <label class="toggle">
-
-                                    <input
-                                        type="checkbox"
-                                        id="contrastToggle">
-
-                                    <span class="toggle-slider"></span>
-
-                                </label>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Reset -->
-
-                        <div class="settings-section">
-
-                            <button
-                                type="button"
-                                class="btn btn-secondary"
-                                id="resetSettings"
-                                style="width:100%;">
-
-                                Reset Settings
-
-                            </button>
-
-                        </div>
-
-
+                    <div class="topbar-context">
+                        <span class="topbar-dot" aria-hidden="true"></span>
+                        <span>{% block page_context %}Midnight Intelligence · Academic Research &amp; Similarity Platform{% endblock %}</span>
                     </div>
-
                 </div>
 
-            </div>
+                <div class="topbar-right">
+                    <button type="button" class="quick-theme-btn" id="quickThemeToggle" title="Toggle theme">
+                        <svg id="quickThemeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span class="quick-theme-label" id="quickThemeLabel">Midnight</span>
+                    </button>
+
+                    <div class="settings-wrapper">
+                        <button type="button" class="settings-button" id="settingsButton" aria-label="Open settings" title="Appearance &amp; Accessibility Settings">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Settings Panel -->
+                        <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Interface Settings">
+                            <div class="settings-header">
+                                <h3>Preferences</h3>
+                                <button type="button" class="settings-close" id="settingsClose" aria-label="Close settings">×</button>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="settings-section-title">Theme</div>
+                                <div class="theme-options">
+                                    <button type="button" class="theme-option" data-theme-choice="dark">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                                        <span>Midnight</span>
+                                    </button>
+                                    <button type="button" class="theme-option" data-theme-choice="light">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                                        <span>Light</span>
+                                    </button>
+                                    <button type="button" class="theme-option" data-theme-choice="system">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                        <span>System</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="settings-section-title">Text Scale</div>
+                                <div class="font-options">
+                                    <button type="button" class="font-option" data-font-size="small">Small</button>
+                                    <button type="button" class="font-option" data-font-size="medium">Default</button>
+                                    <button type="button" class="font-option" data-font-size="large">Large</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <div class="settings-section-title">Accessibility</div>
+                                <div class="setting-row">
+                                    <span class="setting-label">Subtle Transitions</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" id="animationsToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">High Contrast</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" id="contrastToggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <button type="button" class="btn btn-secondary btn-sm btn-block" id="resetSettings">
+                                    Reset to Midnight Default
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="page-container">
+                {% block content %}{% endblock %}
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-brand">
+                        <strong>Project Discovery AI</strong>
+                        <p>Intelligent project discovery, hybrid similarity analysis, and academic innovation support.</p>
+                    </div>
+
+                    <div class="footer-links">
+                        <a href="{{ url_for('similarity') }}">Similarity Checker</a>
+                        <a href="{{ url_for('views.repository') }}">Repository</a>
+                        <a href="{{ url_for('views.mentors') }}">Mentors</a>
+                        <a href="{{ url_for('views.industries') }}">Industries</a>
+                        <a href="{{ url_for('views.public_problems') }}">Public Problems</a>
+                        <a href="{{ url_for('views.complaint_box') }}">Complaint Box</a>
+                        {% if session.get('student_id') %}
+                            <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+                            <a href="{{ url_for('auth.history') }}">Analysis History</a>
+                            <a href="{{ url_for('auth.saved_projects') }}">Saved Projects</a>
+                        {% else %}
+                            <a href="{{ url_for('auth.login') }}">Login</a>
+                            <a href="{{ url_for('auth.register') }}">Register</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>© 2026 Project Discovery AI</span>
+                    <span>Midnight Intelligence – Soft Edition</span>
+                </div>
+            </footer>
 
         </div>
-
-    </nav>
-
+    </div>
 
     <!-- =========================================
-         MAIN CONTENT
+         GLOBAL NAVIGATION & THEME SCRIPT
          ========================================= -->
-
-    <main class="page-container">
-
-        {% block content %}
-
-        {% endblock %}
-
-    </main>
-
-
-    <!-- =========================================
-         FOOTER
-         ========================================= -->
-
-    <footer class="footer">
-
-        <div class="footer-container">
-
-
-            <div>
-
-                <strong>
-                    Project Discovery AI
-                </strong>
-
-                <p>
-                    Intelligent project discovery,
-                    similarity analysis and innovation support.
-                </p>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <a href="{{ url_for('similarity') }}">
-                    Similarity Checker
-                </a>
-
-                <a href="{{ url_for('views.repository') }}">
-                    Repository
-                </a>
-
-                <a href="{{ url_for('views.mentors') }}">
-                    Mentors
-                </a>
-
-                <a href="{{ url_for('views.industries') }}">
-                    Industries
-                </a>
-
-                <a href="{{ url_for('views.complaint_box') }}">
-                    Submit a Problem
-                </a>
-
-                {% if session.get('student_id') %}
-                    <a href="{{ url_for('auth.dashboard') }}">
-                        Dashboard
-                    </a>
-                    <a href="{{ url_for('auth.history') }}">
-                        My Analysis History
-                    </a>
-                    <a href="{{ url_for('auth.saved_projects') }}">
-                        Saved Projects
-                    </a>
-                {% else %}
-                    <a href="{{ url_for('auth.login') }}">
-                        Student Login
-                    </a>
-                    <a href="{{ url_for('auth.register') }}">
-                        Student Register
-                    </a>
-                {% endif %}
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            © 2026 Project Discovery AI
-
-        </div>
-
-    </footer>
-
-
-    <!-- =========================================
-         SETTINGS JAVASCRIPT
-         ========================================= -->
-
     <script>
-
         document.addEventListener("DOMContentLoaded", function () {
+            /* Sidebar Drawer (Tablet / Mobile) */
+            var sidebar = document.getElementById("sidebar");
+            var sidebarToggle = document.getElementById("sidebarToggle");
+            var sidebarClose = document.getElementById("sidebarClose");
+            var sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
+            function openSidebar() {
+                if (!sidebar) return;
+                sidebar.classList.add("open");
+                if (sidebarBackdrop) sidebarBackdrop.classList.add("active");
+            }
 
-            /* =====================================
-               ELEMENTS
-               ===================================== */
+            function closeSidebar() {
+                if (!sidebar) return;
+                sidebar.classList.remove("open");
+                if (sidebarBackdrop) sidebarBackdrop.classList.remove("active");
+            }
 
-            const settingsButton =
-                document.getElementById("settingsButton");
+            if (sidebarToggle) sidebarToggle.addEventListener("click", openSidebar);
+            if (sidebarClose) sidebarClose.addEventListener("click", closeSidebar);
+            if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", closeSidebar);
 
-            const settingsPanel =
-                document.getElementById("settingsPanel");
+            /* Settings Panel */
+            var settingsButton = document.getElementById("settingsButton");
+            var settingsPanel = document.getElementById("settingsPanel");
+            var settingsClose = document.getElementById("settingsClose");
+            var resetSettings = document.getElementById("resetSettings");
+            var animationsToggle = document.getElementById("animationsToggle");
+            var contrastToggle = document.getElementById("contrastToggle");
+            var quickThemeToggle = document.getElementById("quickThemeToggle");
+            var quickThemeLabel = document.getElementById("quickThemeLabel");
 
-            const settingsClose =
-                document.getElementById("settingsClose");
+            if (settingsButton && settingsPanel) {
+                settingsButton.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    settingsPanel.classList.toggle("active");
+                });
+            }
 
-            const resetSettings =
-                document.getElementById("resetSettings");
-
-            const animationsToggle =
-                document.getElementById("animationsToggle");
-
-            const contrastToggle =
-                document.getElementById("contrastToggle");
-
-
-            /* =====================================
-               SETTINGS PANEL
-               ===================================== */
-
-            settingsButton.addEventListener("click", function (event) {
-
-                event.stopPropagation();
-
-                settingsPanel.classList.toggle("active");
-
-            });
-
-
-            settingsClose.addEventListener("click", function () {
-
-                settingsPanel.classList.remove("active");
-
-            });
-
-
-            /*
-             * Clicking outside the panel closes it.
-             */
+            if (settingsClose && settingsPanel) {
+                settingsClose.addEventListener("click", function () {
+                    settingsPanel.classList.remove("active");
+                });
+            }
 
             document.addEventListener("click", function (event) {
-
                 if (
+                    settingsPanel &&
+                    settingsButton &&
                     !settingsPanel.contains(event.target) &&
                     !settingsButton.contains(event.target)
                 ) {
-
                     settingsPanel.classList.remove("active");
-
                 }
-
             });
 
-
-            /* =====================================
-               THEME
-               ===================================== */
-
-            const themeOptions =
-                document.querySelectorAll("[data-theme-choice]");
-
-
-            function applyTheme(theme) {
-
-                if (theme === "dark") {
-
-                    document.documentElement
-                        .setAttribute("data-theme", "dark");
-
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeSidebar();
+                    if (settingsPanel) settingsPanel.classList.remove("active");
                 }
+            });
 
-                else if (theme === "light") {
+            /* Theme Management (Midnight Dark Default) */
+            var themeOptions = document.querySelectorAll("[data-theme-choice]");
 
-                    document.documentElement
-                        .setAttribute("data-theme", "light");
-
+            function resolveEffectiveTheme(theme) {
+                if (theme === "light") return "light";
+                if (theme === "system") {
+                    var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+                    return prefersLight ? "light" : "dark";
                 }
-
-                else {
-
-                    /*
-                     * System theme
-                     */
-
-                    const prefersDark =
-                        window.matchMedia &&
-                        window.matchMedia(
-                            "(prefers-color-scheme: dark)"
-                        ).matches;
-
-                    if (prefersDark) {
-
-                        document.documentElement
-                            .setAttribute("data-theme", "dark");
-
-                    }
-                    else {
-
-                        document.documentElement
-                            .setAttribute("data-theme", "light");
-
-                    }
-
-                }
-
-
-                localStorage.setItem("theme", theme);
-
-                updateThemeButtons(theme);
-
+                return "dark";
             }
 
+            function updateQuickThemeUI(effectiveTheme) {
+                if (!quickThemeLabel) return;
+                quickThemeLabel.textContent = effectiveTheme === "light" ? "Light" : "Midnight";
+            }
 
             function updateThemeButtons(theme) {
-
                 themeOptions.forEach(function (button) {
-
-                    button.classList.remove("active");
-
-                    if (
-                        button.dataset.themeChoice === theme
-                    ) {
-
-                        button.classList.add("active");
-
-                    }
-
+                    button.classList.toggle("active", button.dataset.themeChoice === theme);
                 });
-
             }
 
+            function applyTheme(theme) {
+                var effective = resolveEffectiveTheme(theme);
+                document.documentElement.setAttribute("data-theme", effective);
+                localStorage.setItem("theme", theme);
+                updateThemeButtons(theme);
+                updateQuickThemeUI(effective);
+            }
 
             themeOptions.forEach(function (button) {
-
                 button.addEventListener("click", function () {
-
-                    const theme =
-                        button.dataset.themeChoice;
-
-                    applyTheme(theme);
-
+                    applyTheme(button.dataset.themeChoice);
                 });
-
             });
 
+            if (quickThemeToggle) {
+                quickThemeToggle.addEventListener("click", function () {
+                    var currentEffective = document.documentElement.getAttribute("data-theme") || "dark";
+                    applyTheme(currentEffective === "dark" ? "light" : "dark");
+                });
+            }
 
-            /* =====================================
-               FONT SIZE
-               ===================================== */
-
-            const fontOptions =
-                document.querySelectorAll("[data-font-size]");
-
+            /* Font Size */
+            var fontOptions = document.querySelectorAll("[data-font-size]");
 
             function applyFontSize(size) {
-
-    document.documentElement.classList.remove(
-        "font-small",
-        "font-medium",
-        "font-large"
-    );
-
-    if (size === "small") {
-
-        document.documentElement.classList.add("font-small");
-
-    }
-    else if (size === "large") {
-
-        document.documentElement.classList.add("font-large");
-
-    }
-    else {
-
-        document.documentElement.classList.add("font-medium");
-
-    }
-
-    localStorage.setItem("fontSize", size);
-
-    updateFontButtons(size);
-}
-            function updateFontButtons(size) {
-
+                document.documentElement.classList.remove("font-small", "font-medium", "font-large");
+                if (size === "small") {
+                    document.documentElement.classList.add("font-small");
+                } else if (size === "large") {
+                    document.documentElement.classList.add("font-large");
+                } else {
+                    document.documentElement.classList.add("font-medium");
+                    size = "medium";
+                }
+                localStorage.setItem("fontSize", size);
                 fontOptions.forEach(function (button) {
-
-                    button.classList.remove("active");
-
-                    if (
-                        button.dataset.fontSize === size
-                    ) {
-
-                        button.classList.add("active");
-
-                    }
-
+                    button.classList.toggle("active", button.dataset.fontSize === size);
                 });
-
             }
-
 
             fontOptions.forEach(function (button) {
-
                 button.addEventListener("click", function () {
-
-                    const size =
-                        button.dataset.fontSize;
-
-                    applyFontSize(size);
-
+                    applyFontSize(button.dataset.fontSize);
                 });
-
             });
 
-
-            /* =====================================
-               ANIMATIONS
-               ===================================== */
-
+            /* Animations */
             function applyAnimations(enabled) {
-
-                if (enabled) {
-
-                    document.body.classList.remove(
-                        "no-animations"
-                    );
-
-                }
-                else {
-
-                    document.body.classList.add(
-                        "no-animations"
-                    );
-
-                }
-
-
-                animationsToggle.checked = enabled;
-
-                localStorage.setItem(
-                    "animations",
-                    enabled
-                );
-
+                document.body.classList.toggle("no-animations", !enabled);
+                if (animationsToggle) animationsToggle.checked = enabled;
+                localStorage.setItem("animations", enabled);
             }
 
+            if (animationsToggle) {
+                animationsToggle.addEventListener("change", function () {
+                    applyAnimations(animationsToggle.checked);
+                });
+            }
 
-            animationsToggle.addEventListener(
-                "change",
-                function () {
-
-                    applyAnimations(
-                        animationsToggle.checked
-                    );
-
-                }
-            );
-
-
-            /* =====================================
-               HIGH CONTRAST
-               ===================================== */
-
+            /* High Contrast */
             function applyContrast(enabled) {
-
-                if (enabled) {
-
-                    document.body.classList.add(
-                        "high-contrast"
-                    );
-
-                }
-                else {
-
-                    document.body.classList.remove(
-                        "high-contrast"
-                    );
-
-                }
-
-
-                contrastToggle.checked = enabled;
-
-                localStorage.setItem(
-                    "contrast",
-                    enabled
-                );
-
+                document.body.classList.toggle("high-contrast", enabled);
+                if (contrastToggle) contrastToggle.checked = enabled;
+                localStorage.setItem("contrast", enabled);
             }
 
+            if (contrastToggle) {
+                contrastToggle.addEventListener("change", function () {
+                    applyContrast(contrastToggle.checked);
+                });
+            }
 
-            contrastToggle.addEventListener(
-                "change",
-                function () {
-
-                    applyContrast(
-                        contrastToggle.checked
-                    );
-
-                }
-            );
-
-
-            /* =====================================
-               RESET SETTINGS
-               ===================================== */
-
-            resetSettings.addEventListener(
-                "click",
-                function () {
-
+            /* Reset Settings */
+            if (resetSettings) {
+                resetSettings.addEventListener("click", function () {
                     localStorage.removeItem("theme");
-
                     localStorage.removeItem("fontSize");
-
                     localStorage.removeItem("animations");
-
                     localStorage.removeItem("contrast");
 
-
-                    /*
-                     * Default values
-                     */
-
-                    applyTheme("system");
-
+                    applyTheme("dark");
                     applyFontSize("medium");
-
                     applyAnimations(true);
-
                     applyContrast(false);
+                });
+            }
 
-                }
-            );
-
-
-            /* =====================================
-               LOAD SAVED SETTINGS
-               ===================================== */
-
-            const savedTheme =
-                localStorage.getItem("theme") || "system";
-
-            const savedFontSize =
-                localStorage.getItem("fontSize") || "medium";
-
-            const savedAnimations =
-                localStorage.getItem("animations") !== "false";
-
-            const savedContrast =
-                localStorage.getItem("contrast") === "true";
-
+            /* Initialize Saved Preferences (Midnight default) */
+            var savedTheme = localStorage.getItem("theme") || "dark";
+            var savedFontSize = localStorage.getItem("fontSize") || "medium";
+            var savedAnimations = localStorage.getItem("animations") !== "false";
+            var savedContrast = localStorage.getItem("contrast") === "true";
 
             applyTheme(savedTheme);
-
             applyFontSize(savedFontSize);
-
             applyAnimations(savedAnimations);
-
             applyContrast(savedContrast);
 
-
-            /* =====================================
-               SYSTEM THEME CHANGES
-               ===================================== */
-
-            const systemTheme =
-                window.matchMedia(
-                    "(prefers-color-scheme: dark)"
-                );
-
-
-            systemTheme.addEventListener(
-                "change",
-                function () {
-
-                    const currentTheme =
-                        localStorage.getItem("theme");
-
-                    if (currentTheme === "system") {
-
+            /* Listen for OS Theme Changes when System is selected */
+            if (window.matchMedia) {
+                window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () {
+                    if (localStorage.getItem("theme") === "system") {
                         applyTheme("system");
-
                     }
-
-                }
-            );
-
+                });
+            }
         });
-
     </script>
-
 </body>
-
 </html>

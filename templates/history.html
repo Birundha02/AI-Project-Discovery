@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Personal Analysis History | Project Discovery AI{% endblock %}
+{% block page_context %}Student Workspace · Analysis History{% endblock %}
 
 {% block content %}
 
@@ -8,50 +9,42 @@
 
     <!-- PAGE HERO -->
     <section class="history-hero">
-
         <div>
             <div class="results-eyebrow">
-                ✦ PERSONAL ARCHIVE
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Personal Archive
             </div>
 
-            <h1>
-                Analysis <span>History</span>
-            </h1>
+            <h1>Analysis <span>History</span></h1>
 
             <p>
                 Browse all previous project similarity evaluations saved to your account.
-                Click on any project to review its full AI explainability report and innovation gap recommendations.
+                Open any record to inspect its full AI explainability report and innovation gap matrix.
             </p>
         </div>
 
-        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-
+        <div class="dashboard-hero-actions">
             <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary">
                 ← Back to Dashboard
             </a>
-
             <a href="{{ url_for('similarity') }}" class="btn btn-primary">
-                ✦ New Similarity Check
+                + New Similarity Check
             </a>
-
         </div>
-
     </section>
 
     <!-- ANALYSES LIST -->
     <section class="history-content-section">
-
         {% if analyses %}
-
             <div class="history-stats-bar">
-                <span>Showing <strong>{{ analyses|length }}</strong> saved analysis records</span>
+                <span>Showing <strong>{{ analyses|length }}</strong> saved analysis record{{ 's' if analyses|length != 1 else '' }}</span>
                 <span class="table-text-muted">Sorted chronologically (most recent first)</span>
             </div>
 
             <div class="analyses-table-container">
-
                 <table class="analyses-table">
-
                     <thead>
                         <tr>
                             <th>#</th>
@@ -68,15 +61,13 @@
                     <tbody>
                         {% for item in analyses %}
                         <tr>
-                            <td class="table-index">
-                                {{ loop.index }}
-                            </td>
+                            <td class="table-index tabular-nums">{{ loop.index }}</td>
 
                             <td class="table-project-title">
                                 <strong>{{ item.title }}</strong>
                                 {% if item.description %}
                                     <div class="table-desc-preview" title="{{ item.description }}">
-                                        {{ item.description[:90] }}...
+                                        {{ item.description[:90] }}{% if item.description|length > 90 %}...{% endif %}
                                     </div>
                                 {% endif %}
                             </td>
@@ -90,9 +81,14 @@
                             </td>
 
                             <td>
-                                <strong class="table-score">
-                                    {{ "%.2f"|format(item.hybrid_score * 100) }}%
-                                </strong>
+                                <div class="score-inline-wrap">
+                                    <strong class="table-score tabular-nums">
+                                        {{ "%.2f"|format(item.hybrid_score * 100) }}%
+                                    </strong>
+                                    <div class="score-micro-bar">
+                                        <div class="score-micro-fill" style="width: {{ (item.hybrid_score * 100)|round(1) }}%;"></div>
+                                    </div>
+                                </div>
                             </td>
 
                             <td>
@@ -105,7 +101,7 @@
                                 {% endif %}
                             </td>
 
-                            <td class="table-date">
+                            <td class="table-date tabular-nums">
                                 {{ item.created_at[:16] if item.created_at else 'Recent' }}
                             </td>
 
@@ -119,36 +115,25 @@
                         </tr>
                         {% endfor %}
                     </tbody>
-
                 </table>
-
             </div>
-
         {% else %}
-
-            <!-- EMPTY STATE -->
             <div class="dashboard-empty-card">
-
                 <div class="empty-icon">
-                    📁
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
                 </div>
-
                 <h3>No Saved Analyses</h3>
-
                 <p>
-                    You have not performed any similarity checks yet while signed in.
-                    When you run an analysis through the Similarity Checker, it will automatically
-                    be saved here for your future reference and faculty reviews.
+                    You have not performed any similarity checks while signed in.
+                    Run an analysis in the Similarity Checker to save reports here automatically.
                 </p>
-
-                <a href="{{ url_for('similarity') }}" class="btn btn-primary" style="margin-top: 16px;">
-                    ✦ Start a Similarity Check
+                <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+                    Start a Similarity Check →
                 </a>
-
             </div>
-
         {% endif %}
-
     </section>
 
 </div>

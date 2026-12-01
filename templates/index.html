@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 
 {% block title %}Home | Project Discovery AI{% endblock %}
+{% block page_context %}Home · AI Research &amp; Project Discovery Platform{% endblock %}
 
 {% block content %}
 
-<!-- Hero Section -->
-<section class="hero">
-
+<!-- Hero Panel -->
+<section class="hero-panel">
     <div class="hero-badge">
-        ✦ AI-Powered Project Intelligence
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+        </svg>
+        AI-Powered Project Intelligence
     </div>
 
     <h1>
@@ -17,268 +20,190 @@
     </h1>
 
     <p>
-        Analyze project similarity, identify innovation gaps,
-        explore existing projects, and get AI-powered recommendations
-        before you finalize your project idea.
+        Analyze project similarity, identify innovation gaps, explore existing academic
+        research, and receive structured AI recommendations before finalizing your proposal.
     </p>
 
-    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-
+    <div class="hero-actions">
         <a href="{{ url_for('similarity') }}" class="btn btn-primary">
-            🔍 Check Project Similarity
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Check Project Similarity
         </a>
 
         <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
-            📚 Explore Repository
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Explore Repository
         </a>
-
     </div>
 
+    <div class="hero-metrics-strip">
+        <div class="hero-stat-box">
+            <strong>50% Semantic</strong>
+            <span>SBERT contextual vector matching</span>
+        </div>
+        <div class="hero-stat-box">
+            <strong>20% Tech Stack</strong>
+            <span>Tooling &amp; framework overlap</span>
+        </div>
+        <div class="hero-stat-box">
+            <strong>15% Title · 15% Domain</strong>
+            <span>Multi-axis hybrid scoring</span>
+        </div>
+        <div class="hero-stat-box">
+            <strong>Gap Insights</strong>
+            <span>Actionable differentiation cues</span>
+        </div>
+    </div>
 </section>
 
-
-<!-- Features -->
+<!-- Capabilities Grid -->
 <section class="section">
-
     <div class="section-title">
+        <div class="small-eyebrow eyebrow-cyan">Platform Modules</div>
         <h2>Everything You Need for Project Discovery</h2>
-
-        <p>
-            A single platform to analyze, improve and explore academic
-            project ideas.
-        </p>
+        <p>A unified research workspace to analyze, differentiate, and refine academic project ideas.</p>
     </div>
-
 
     <div class="card-grid">
 
-        <!-- Similarity -->
-        <div class="card">
-
-            <div class="card-icon">
-                🔍
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </div>
+                <h3>Project Similarity Checker</h3>
+                <p>Compare your proposed project against repository records using semantic embeddings and hybrid multi-dimensional scoring.</p>
             </div>
-
-            <h3>Project Similarity Checker</h3>
-
-            <p>
-                Compare your proposed project with existing projects
-                using semantic and hybrid similarity analysis.
-            </p>
-
-            <br>
-
-            <a href="{{ url_for('similarity') }}" class="btn btn-primary">
-                Check Similarity →
-            </a>
-
-        </div>
-
-
-        <!-- Repository -->
-        <div class="card">
-
-            <div class="card-icon">
-                📚
+            <div>
+                <a href="{{ url_for('similarity') }}" class="btn btn-primary btn-sm">Check Similarity →</a>
             </div>
+        </article>
 
-            <h3>Project Repository</h3>
-
-            <p>
-                Explore previously submitted academic projects,
-                technologies, domains and project descriptions.
-            </p>
-
-            <br>
-
-            <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
-                Explore Projects →
-            </a>
-
-        </div>
-
-
-        <!-- AI Suggestions -->
-        <div class="card">
-
-            <div class="card-icon">
-                ✨
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon cyan">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3>Project Repository</h3>
+                <p>Browse curated academic projects, inspect architecture stacks and domains, and bookmark key references.</p>
             </div>
-
-            <h3>AI Recommendations</h3>
-
-            <p>
-                Receive suggestions based on similarity results,
-                innovation gaps and differences between projects.
-            </p>
-
-            <br>
-
-            <a href="{{ url_for('similarity') }}" class="btn btn-secondary">
-                Get Recommendations →
-            </a>
-
-        </div>
-
-
-        <!-- Mentor -->
-        <div class="card">
-
-            <div class="card-icon">
-                👨‍🏫
+            <div>
+                <a href="{{ url_for('views.repository') }}" class="btn btn-secondary btn-sm">Explore Projects →</a>
             </div>
+        </article>
 
-            <h3>Mentor Support</h3>
-
-            <p>
-                Explore mentors based on their expertise and submit
-                a mentorship request for your project.
-            </p>
-
-            <br>
-
-            <a href="{{ url_for('views.mentors') }}" class="btn btn-secondary">
-                Find a Mentor →
-            </a>
-
-        </div>
-
-
-        <!-- Industry -->
-        <div class="card">
-
-            <div class="card-icon">
-                🏢
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                </div>
+                <h3>AI Recommendations</h3>
+                <p>Receive explainable similarity breakdowns, identified innovation gaps, and concrete steps to elevate novelty.</p>
             </div>
-
-            <h3>Industry Suggestions</h3>
-
-            <p>
-                Explore industry domains, opportunities and example
-                technology use cases related to academic projects.
-            </p>
-
-            <br>
-
-            <a href="{{ url_for('views.industries') }}" class="btn btn-secondary">
-                Explore Industries →
-            </a>
-
-        </div>
-
-
-        <!-- Public Problems -->
-        <div class="card">
-
-            <div class="card-icon">
-                📢
+            <div>
+                <a href="{{ url_for('similarity') }}" class="btn btn-secondary btn-sm">Get Recommendations →</a>
             </div>
+        </article>
 
-            <h3>Problem Submission</h3>
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon cyan">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3>Mentor Support</h3>
+                <p>Explore faculty and domain mentors by expertise and department, and submit targeted mentorship requests.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('views.mentors') }}" class="btn btn-secondary btn-sm">Find a Mentor →</a>
+            </div>
+        </article>
 
-            <p>
-                Submit real-world problems that can inspire future
-                academic projects and innovation.
-            </p>
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="16" y1="6" x2="16.01" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/>
+                    </svg>
+                </div>
+                <h3>Industry Suggestions</h3>
+                <p>Discover active industry domains, emerging opportunities, and practical technology use cases for capstone impact.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('views.industries') }}" class="btn btn-secondary btn-sm">Explore Industries →</a>
+            </div>
+        </article>
 
-            <br>
-
-            <a href="{{ url_for('views.complaint_box') }}" class="btn btn-secondary">
-                Submit a Problem →
-            </a>
-
-        </div>
+        <article class="card feature-card">
+            <div>
+                <div class="card-icon cyan">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3>Problem Submission</h3>
+                <p>Report real-world community challenges or browse submitted problems to inspire impactful student projects.</p>
+            </div>
+            <div>
+                <a href="{{ url_for('views.complaint_box') }}" class="btn btn-secondary btn-sm">Submit a Problem →</a>
+            </div>
+        </article>
 
     </div>
-
 </section>
 
-
-<!-- How It Works -->
+<!-- Workflow -->
 <section class="section">
-
     <div class="section-title">
+        <div class="small-eyebrow">Workflow</div>
         <h2>How It Works</h2>
-
-        <p>
-            Turn your project idea into a more clearly differentiated proposal.
-        </p>
+        <p>Turn an early concept into a clearly differentiated academic proposal.</p>
     </div>
-
 
     <div class="card-grid">
-
         <div class="card">
-
-            <div class="card-icon">
-                01
-            </div>
-
+            <div class="card-icon mono">01</div>
             <h3>Enter Your Project</h3>
-
-            <p>
-                Provide your project title, description, domain
-                and technologies.
-            </p>
-
+            <p>Provide your proposed project title, comprehensive description, primary domain, and technology stack.</p>
         </div>
-
 
         <div class="card">
-
-            <div class="card-icon">
-                02
-            </div>
-
-            <h3>AI Analysis</h3>
-
-            <p>
-                The platform analyzes semantic, title, domain
-                and technology similarities.
-            </p>
-
+            <div class="card-icon cyan mono">02</div>
+            <h3>AI Hybrid Analysis</h3>
+            <p>The engine computes semantic similarity alongside title, domain, and technology overlap against stored projects.</p>
         </div>
-
 
         <div class="card">
-
-            <div class="card-icon">
-                03
-            </div>
-
-            <h3>Improve Your Idea</h3>
-
-            <p>
-                Review explanations, innovation gaps and AI-generated
-                recommendations.
-            </p>
-
+            <div class="card-icon mono">03</div>
+            <h3>Strengthen Differentiation</h3>
+            <p>Review risk classification, common vs. unique concepts, technology gaps, and tailored AI recommendations.</p>
         </div>
-
     </div>
-
 </section>
 
-
-<!-- Final CTA -->
+<!-- Bottom CTA -->
 <section class="section">
-
-    <div class="card" style="text-align:center; padding:45px;">
-
-        <h2 style="font-size:28px; margin-bottom:10px;">
-            Have a Project Idea?
-        </h2>
-
-        <p style="color:#687184; margin-bottom:22px;">
-            Check it against existing projects before you finalize it.
-        </p>
-
+    <div class="cta-banner">
+        <div>
+            <div class="small-eyebrow eyebrow-cyan">Ready to Validate?</div>
+            <h2>Have a Project Idea?</h2>
+            <p>Benchmark it against existing academic projects before you commit to implementation.</p>
+        </div>
         <a href="{{ url_for('similarity') }}" class="btn btn-primary">
             Start Project Analysis →
         </a>
-
     </div>
-
 </section>
 
 {% endblock %}

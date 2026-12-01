@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title if project else 'Project Details' }} | Project Discovery AI{% endblock %}
+{% block page_context %}Discovery · Project Details{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div>
+        <div class="results-eyebrow">Project Details</div>
+        <h1>{{ project.title if project else 'Project Details' }}</h1>
+        <p>Detailed specification, domain classification, and technology stack.</p>
+    </div>
+    <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">← Back to Repository</a>
+</section>
+
+{% if project %}
+<article class="surface-card">
+    <div class="project-card-top-row">
+        <div class="project-number">PROJECT #{{ project.id }}</div>
+        <span class="tag tag-accent">{{ project.domain }}</span>
+    </div>
+
+    <div class="modal-section" style="margin-top: 12px;">
+        <div class="modal-section-label">Description</div>
+        <p class="modal-description">{{ project.description }}</p>
+    </div>
+
+    <div class="modal-section">
+        <div class="modal-section-label">Technologies</div>
+        <div class="technology-tags">
+            {% for technology in project.technologies.split(",") %}
+                <span class="tag">{{ technology.strip() }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">← Repository</a>
+        <a href="{{ url_for('similarity') }}" class="btn btn-primary">Check Similarity →</a>
+    </div>
+</article>
+{% else %}
+<div class="empty-state">
+    <h2>Select a Project</h2>
+    <p>Open any project from the repository to view its complete description and technology stack.</p>
+    <a href="{{ url_for('views.repository') }}" class="btn btn-primary">Browse Repository →</a>
+</div>
+{% endif %}
+
+{% endblock %}

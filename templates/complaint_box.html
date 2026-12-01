@@ -1,157 +1,81 @@
 {% extends "base.html" %}
 
 {% block title %}Public Problem Submission | Project Discovery AI{% endblock %}
+{% block page_context %}Ecosystem · Complaint Box &amp; Problem Submission{% endblock %}
 
 {% block content %}
 
 <div class="problem-submit-page">
 
-    <!-- =====================================================
-         PAGE HEADER
-         ===================================================== -->
-
+    <!-- PAGE HEADER -->
     <section class="problem-submit-hero">
-
         <div>
-
             <div class="results-eyebrow">
-                ✦ REAL-WORLD PROBLEM NETWORK
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                Real-World Problem Network
             </div>
 
-            <h1>
-                Submit a
-                <span>Real-World Problem</span>
-            </h1>
+            <h1>Submit a <span>Real-World Problem</span></h1>
 
             <p>
-                Have a problem that could be addressed through a
-                student project? Share it with the platform and
-                help turn real-world challenges into project ideas.
+                Have a challenge that could be solved through an academic software or engineering project?
+                Share it with students to inspire meaningful innovation.
             </p>
-
         </div>
 
-        <a
-            href="{{ url_for('views.public_problems') }}"
-            class="btn btn-secondary"
-        >
+        <a href="{{ url_for('views.public_problems') }}" class="btn btn-secondary">
             Explore Problems →
         </a>
-
     </section>
 
-
-    <!-- =====================================================
-         MAIN LAYOUT
-         ===================================================== -->
-
+    <!-- MAIN LAYOUT -->
     <div class="problem-submit-layout">
 
-
-        <!-- =================================================
-             FORM
-             ================================================= -->
-
+        <!-- FORM -->
         <section class="problem-form-card">
-
             <div class="problem-form-header">
-
                 <div class="problem-form-icon">
-                    📢
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
                 </div>
-
                 <div>
-
-                    <span class="small-eyebrow">
-                        PROBLEM SUBMISSION
-                    </span>
-
-                    <h2>
-                        Describe the Challenge
-                    </h2>
-
-                    <p>
-                        Provide enough detail for students to
-                        understand the problem and explore solutions.
-                    </p>
-
+                    <span class="small-eyebrow">Problem Submission</span>
+                    <h2>Describe the Challenge</h2>
+                    <p>Provide clear context so students can understand the issue and design practical solutions.</p>
                 </div>
-
             </div>
 
-
             {% if error %}
-
                 <div class="alert alert-error">
-                    {{ error }}
+                    <span>{{ error }}</span>
                 </div>
-
             {% endif %}
 
-
             {% if success %}
-
-                <!-- SUCCESS -->
-
                 <div class="problem-success">
-
-                    <div class="problem-success-icon">
-                        ✓
-                    </div>
-
+                    <div class="problem-success-icon">✓</div>
                     <div>
-
-                        <span class="small-eyebrow">
-                            SUBMISSION RECEIVED
-                        </span>
-
-                        <h2>
-                            Problem Submitted Successfully
-                        </h2>
-
-                        <p>
-                            {{ success }}
-                        </p>
-
+                        <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">Submission Received</span>
+                        <h2>Problem Submitted Successfully</h2>
+                        <p>{{ success }}</p>
                     </div>
-
                 </div>
-
 
                 <div class="success-action-row">
-
-                    <a
-                        href="{{ url_for('views.public_problems') }}"
-                        class="btn btn-primary"
-                    >
+                    <a href="{{ url_for('views.public_problems') }}" class="btn btn-primary">
                         View Submitted Problems
                     </a>
-
-                    <a
-                        href="/"
-                        class="btn btn-secondary"
-                    >
+                    <a href="/" class="btn btn-secondary">
                         Back to Home
                     </a>
-
                 </div>
-
             {% else %}
-
-
-                <!-- FORM -->
-
                 <form method="POST">
-
-
-                    <!-- NAME -->
-
                     <div class="form-group">
-
-                        <label for="name">
-                            Your Name
-                        </label>
-
+                        <label for="name">Your Name</label>
                         <input
                             type="text"
                             id="name"
@@ -159,22 +83,11 @@
                             placeholder="Enter your full name"
                             required
                         >
-
-                        <small class="field-help">
-                            Enter the name of the person submitting the problem.
-                        </small>
-
+                        <small class="field-help">Enter the name of the person submitting the problem.</small>
                     </div>
 
-
-                    <!-- EMAIL -->
-
                     <div class="form-group">
-
-                        <label for="email">
-                            Your Email
-                        </label>
-
+                        <label for="email">Your Email</label>
                         <input
                             type="email"
                             id="email"
@@ -182,22 +95,11 @@
                             placeholder="Enter your email address"
                             required
                         >
-
-                        <small class="field-help">
-                            Provide an email address for possible follow-up.
-                        </small>
-
+                        <small class="field-help">Provide an email address for potential follow-up.</small>
                     </div>
 
-
-                    <!-- TITLE -->
-
                     <div class="form-group">
-
-                        <label for="title">
-                            Problem Title
-                        </label>
-
+                        <label for="title">Problem Title</label>
                         <input
                             type="text"
                             id="title"
@@ -205,44 +107,22 @@
                             placeholder="e.g. Difficulty tracking local waste collection"
                             required
                         >
-
-                        <small class="field-help">
-                            Give the problem a short, descriptive title.
-                        </small>
-
+                        <small class="field-help">Give the problem a concise, descriptive title.</small>
                     </div>
 
-
-                    <!-- DESCRIPTION -->
-
                     <div class="form-group">
-
-                        <label for="description">
-                            Problem Description
-                        </label>
-
+                        <label for="description">Problem Description</label>
                         <textarea
                             id="description"
                             name="description"
-                            placeholder="Describe the problem, who is affected, why it matters, and what difficulties currently exist..."
+                            placeholder="Describe the problem, who is affected, why it matters, and what gaps currently exist..."
                             required
                         ></textarea>
-
-                        <small class="field-help">
-                            Explain the real-world situation as clearly as possible.
-                        </small>
-
+                        <small class="field-help">Explain the real-world scenario and pain points clearly.</small>
                     </div>
 
-
-                    <!-- DOMAIN -->
-
                     <div class="form-group">
-
-                        <label for="domain">
-                            Domain
-                        </label>
-
+                        <label for="domain">Domain</label>
                         <input
                             type="text"
                             id="domain"
@@ -250,190 +130,74 @@
                             placeholder="e.g. Environment, Healthcare, Education"
                             required
                         >
-
-                        <small class="field-help">
-                            Mention the main area or sector related to the problem.
-                        </small>
-
+                        <small class="field-help">Specify the sector or domain associated with this challenge.</small>
                     </div>
-
-
-                    <!-- BUTTON -->
 
                     <div class="problem-submit-row">
-
-                        <a
-                            href="/"
-                            class="btn btn-secondary"
-                        >
-                            Cancel
-                        </a>
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary"
-                        >
-                            📢 Submit Problem
-                        </button>
-
+                        <a href="/" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Submit Problem →</button>
                     </div>
-
                 </form>
-
             {% endif %}
-
         </section>
 
-
-        <!-- =================================================
-             SIDEBAR
-             ================================================= -->
-
+        <!-- SIDEBAR -->
         <aside class="problem-submit-sidebar">
-
-
-            <!-- HOW IT HELPS -->
-
             <div class="problem-info-card">
-
                 <div class="problem-info-icon">
-                    ✦
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
                 </div>
 
-                <span class="small-eyebrow">
-                    FROM PROBLEM TO PROJECT
-                </span>
-
-                <h2>
-                    How can your problem help students?
-                </h2>
-
+                <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">From Problem to Project</span>
+                <h2>How your submission helps students</h2>
 
                 <div class="problem-process">
-
                     <div class="problem-process-item">
-
-                        <div class="problem-process-number">
-                            01
-                        </div>
-
+                        <div class="problem-process-number">01</div>
                         <div>
-
-                            <h3>
-                                Submit
-                            </h3>
-
-                            <p>
-                                Share a real-world challenge
-                                through this form.
-                            </p>
-
+                            <h3>Submit</h3>
+                            <p>Document an everyday bottleneck or institutional pain point.</p>
                         </div>
-
                     </div>
-
-
                     <div class="problem-process-line"></div>
-
-
                     <div class="problem-process-item">
-
-                        <div class="problem-process-number">
-                            02
-                        </div>
-
+                        <div class="problem-process-number">02</div>
                         <div>
-
-                            <h3>
-                                Discover
-                            </h3>
-
-                            <p>
-                                Students can explore submitted
-                                problems as potential project ideas.
-                            </p>
-
+                            <h3>Discover</h3>
+                            <p>Students browse public problems as inspiration for capstone topics.</p>
                         </div>
-
                     </div>
-
-
                     <div class="problem-process-line"></div>
-
-
                     <div class="problem-process-item">
-
-                        <div class="problem-process-number">
-                            03
-                        </div>
-
+                        <div class="problem-process-number">03</div>
                         <div>
-
-                            <h3>
-                                Innovate
-                            </h3>
-
-                            <p>
-                                Real-world challenges can inspire
-                                practical project solutions.
-                            </p>
-
+                            <h3>Innovate</h3>
+                            <p>Teams validate ideas in the Similarity Checker and build solutions.</p>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
-
-            <!-- WRITING TIP -->
 
             <div class="problem-tip-card">
-
                 <div class="problem-tip-icon">
-                    ✧
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
                 </div>
-
                 <div>
-
-                    <span class="small-eyebrow">
-                        SUBMISSION TIP
-                    </span>
-
-                    <h3>
-                        Describe the actual challenge
-                    </h3>
-
-                    <p>
-                        Focus on what is difficult today, who is
-                        affected, and what kind of improvement
-                        could make a difference.
-                    </p>
-
+                    <span class="small-eyebrow eyebrow-cyan" style="margin-bottom:4px;">Submission Tip</span>
+                    <h3>Describe the actual challenge</h3>
+                    <p>Focus on who is impacted, why current workflows fall short, and what improvement matters most.</p>
                 </div>
-
             </div>
-
-
         </aside>
 
     </div>
 
-
-    <!-- =====================================================
-         BOTTOM
-         ===================================================== -->
-
     <div class="problem-bottom-action">
-
-        <a
-            href="/"
-            class="btn btn-secondary"
-        >
-            ← Back to Home
-        </a>
-
+        <a href="/" class="btn btn-secondary">← Back to Home</a>
     </div>
 
 </div>

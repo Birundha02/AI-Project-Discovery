@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Student Dashboard | Project Discovery AI{% endblock %}
+{% block page_context %}Student Workspace · Dashboard &amp; Analytics{% endblock %}
 
 {% block content %}
 
@@ -8,168 +9,244 @@
 
     <!-- DASHBOARD HERO -->
     <section class="dashboard-hero">
-
         <div class="dashboard-hero-content">
-
             <div class="results-eyebrow">
-                ✦ STUDENT WORKSPACE
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Student Workspace
             </div>
 
-            <h1>
-                Welcome, <span>{{ student_name }}</span>
-            </h1>
+            <h1>Welcome, <span>{{ student_name }}</span></h1>
 
             <p>
-                Overview of your project similarity analyses, risk distribution,
-                and recently evaluated project ideas.
+                Track your project similarity evaluations, risk distribution across revisions,
+                bookmarked references, and recent analysis activity.
             </p>
-
         </div>
 
         <div class="dashboard-hero-actions">
-
             <a href="{{ url_for('similarity') }}" class="btn btn-primary">
-                ✦ Start New Analysis
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Start New Analysis
             </a>
-
             <a href="{{ url_for('auth.saved_projects') }}" class="btn btn-secondary">
-                ⭐ Saved Projects ({{ stats.saved_count }})
+                Saved Projects ({{ stats.saved_count }})
             </a>
-
             <a href="{{ url_for('auth.history') }}" class="btn btn-secondary">
-                View Full History →
+                Full History →
             </a>
-
         </div>
-
     </section>
 
     <!-- METRICS OVERVIEW CARDS -->
     <section class="dashboard-metrics-grid">
 
-        <!-- TOTAL ANALYSES -->
-        <div class="metric-card">
-
+        <div class="metric-card metric-card-total">
             <div class="metric-card-header">
-                <span class="metric-icon">📊</span>
                 <span class="metric-label">TOTAL ANALYSES</span>
+                <span class="metric-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                </span>
             </div>
-
-            <div class="metric-value">
-                {{ stats.total }}
-            </div>
-
-            <div class="metric-desc">
-                Total similarity checks performed
-            </div>
-
+            <div class="metric-value tabular-nums">{{ stats.total }}</div>
+            <div class="metric-desc">Total similarity checks performed</div>
         </div>
 
-        <!-- HIGH RISK COUNT -->
         <div class="metric-card metric-card-high">
-
             <div class="metric-card-header">
-                <span class="metric-icon">⚠️</span>
                 <span class="metric-label">HIGH SIMILARITY</span>
+                <span class="metric-icon high">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </span>
             </div>
-
-            <div class="metric-value text-high">
-                {{ stats.high }}
-            </div>
-
-            <div class="metric-desc">
-                Requires substantial differentiation
-            </div>
-
+            <div class="metric-value text-high tabular-nums">{{ stats.high }}</div>
+            <div class="metric-desc">Requires substantial differentiation</div>
         </div>
 
-        <!-- MODERATE RISK COUNT -->
         <div class="metric-card metric-card-moderate">
-
             <div class="metric-card-header">
-                <span class="metric-icon">⚖️</span>
                 <span class="metric-label">MODERATE SIMILARITY</span>
+                <span class="metric-icon moderate">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </span>
             </div>
-
-            <div class="metric-value text-moderate">
-                {{ stats.moderate }}
-            </div>
-
-            <div class="metric-desc">
-                Similar scope, review innovation gaps
-            </div>
-
+            <div class="metric-value text-moderate tabular-nums">{{ stats.moderate }}</div>
+            <div class="metric-desc">Moderate overlap; review innovation gaps</div>
         </div>
 
-        <!-- LOW RISK COUNT -->
         <div class="metric-card metric-card-low">
-
             <div class="metric-card-header">
-                <span class="metric-icon">✓</span>
                 <span class="metric-label">LOW SIMILARITY</span>
+                <span class="metric-icon low">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </span>
             </div>
-
-            <div class="metric-value text-low">
-                {{ stats.low }}
-            </div>
-
-            <div class="metric-desc">
-                High novelty and differentiation
-            </div>
-
+            <div class="metric-value text-low tabular-nums">{{ stats.low }}</div>
+            <div class="metric-desc">High novelty &amp; clear differentiation</div>
         </div>
 
-        <!-- SAVED PROJECTS COUNT -->
         <div class="metric-card metric-card-saved">
-
             <div class="metric-card-header">
-                <span class="metric-icon">⭐</span>
                 <span class="metric-label">SAVED PROJECTS</span>
+                <span class="metric-icon cyan">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="metric-value text-secondary-accent tabular-nums">{{ stats.saved_count }}</div>
+            <div class="metric-desc">Bookmarked reference projects</div>
+        </div>
+
+    </section>
+
+    <!-- VISUAL DISTRIBUTION & QUICK ACTIONS -->
+    {% set total_count = stats.total if stats.total > 0 else 1 %}
+    {% set high_pct = ((stats.high / total_count) * 100)|round(1) if stats.total > 0 else 0 %}
+    {% set mod_pct = ((stats.moderate / total_count) * 100)|round(1) if stats.total > 0 else 0 %}
+    {% set low_pct = ((stats.low / total_count) * 100)|round(1) if stats.total > 0 else 0 %}
+
+    <section class="dashboard-insights-row">
+
+        <!-- Similarity Risk Breakdown -->
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-header">
+                <div>
+                    <div class="small-eyebrow eyebrow-cyan" style="margin-bottom:6px;">Risk Distribution</div>
+                    <h3>Similarity Breakdown</h3>
+                </div>
+                <span class="tag mono">{{ stats.total }} Evaluated</span>
             </div>
 
-            <div class="metric-value text-primary">
-                {{ stats.saved_count }}
+            <div class="distribution-bar" aria-label="Risk distribution bar">
+                {% if stats.total > 0 %}
+                    {% if stats.high > 0 %}
+                        <div class="dist-seg-high" style="width: {{ high_pct }}%;" title="High Risk: {{ stats.high }} ({{ high_pct }}%)"></div>
+                    {% endif %}
+                    {% if stats.moderate > 0 %}
+                        <div class="dist-seg-moderate" style="width: {{ mod_pct }}%;" title="Moderate Risk: {{ stats.moderate }} ({{ mod_pct }}%)"></div>
+                    {% endif %}
+                    {% if stats.low > 0 %}
+                        <div class="dist-seg-low" style="width: {{ low_pct }}%;" title="Low Risk: {{ stats.low }} ({{ low_pct }}%)"></div>
+                    {% endif %}
+                {% endif %}
             </div>
 
-            <div class="metric-desc">
-                Bookmarked reference projects
+            <div class="distribution-legend">
+                <div class="legend-item">
+                    <div class="legend-top">
+                        <span class="legend-dot" style="background: var(--danger-text);"></span>
+                        <span>High Risk</span>
+                    </div>
+                    <strong class="tabular-nums">{{ high_pct }}%</strong>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-top">
+                        <span class="legend-dot" style="background: var(--warning-text);"></span>
+                        <span>Moderate Risk</span>
+                    </div>
+                    <strong class="tabular-nums">{{ mod_pct }}%</strong>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-top">
+                        <span class="legend-dot" style="background: var(--success-text);"></span>
+                        <span>Low Risk</span>
+                    </div>
+                    <strong class="tabular-nums">{{ low_pct }}%</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-panel">
+            <div class="dashboard-panel-header">
+                <div>
+                    <div class="small-eyebrow" style="margin-bottom:6px;">Shortcuts</div>
+                    <h3>Quick Actions</h3>
+                </div>
             </div>
 
+            <div class="quick-actions-grid">
+                <a href="{{ url_for('similarity') }}" class="quick-action-tile">
+                    <span class="quick-action-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Run Check</strong>
+                        <span>Analyze proposal</span>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('views.repository') }}" class="quick-action-tile">
+                    <span class="quick-action-icon cyan">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Repository</strong>
+                        <span>Browse projects</span>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('auth.saved_projects') }}" class="quick-action-tile">
+                    <span class="quick-action-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Saved Projects</strong>
+                        <span>{{ stats.saved_count }} bookmarked</span>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('views.mentors') }}" class="quick-action-tile">
+                    <span class="quick-action-icon cyan">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Mentors</strong>
+                        <span>Request guidance</span>
+                    </div>
+                </a>
+            </div>
         </div>
 
     </section>
 
     <!-- RECENT ANALYSES SECTION -->
     <section class="dashboard-recent-section">
-
-        <div class="section-heading-row" style="margin-bottom: 24px;">
-
+        <div class="section-heading-row">
             <div>
-                <div class="small-eyebrow">
-                    RECENT ACTIVITY
-                </div>
-
-                <h2>
-                    Recently Performed Analyses
-                </h2>
-
-                <p style="color: var(--text-secondary); margin-top: 4px;">
-                    Review your latest project proposal evaluations and open previous AI insights.
-                </p>
+                <div class="small-eyebrow">Recent Activity</div>
+                <h2>Recently Performed Analyses</h2>
+                <p>Review your latest proposal evaluations and open full AI explainability reports.</p>
             </div>
 
             <a href="{{ url_for('auth.history') }}" class="btn btn-secondary btn-sm">
                 View All History ({{ stats.total }})
             </a>
-
         </div>
 
         {% if stats.recent %}
-
             <div class="analyses-table-container">
-
                 <table class="analyses-table">
-
                     <thead>
                         <tr>
                             <th>Project Title</th>
@@ -181,7 +258,6 @@
                             <th style="text-align: right;">Action</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         {% for item in stats.recent %}
                         <tr>
@@ -198,9 +274,14 @@
                             </td>
 
                             <td>
-                                <strong class="table-score">
-                                    {{ "%.2f"|format(item.hybrid_score * 100) }}%
-                                </strong>
+                                <div class="score-inline-wrap">
+                                    <strong class="table-score tabular-nums">
+                                        {{ "%.2f"|format(item.hybrid_score * 100) }}%
+                                    </strong>
+                                    <div class="score-micro-bar">
+                                        <div class="score-micro-fill" style="width: {{ (item.hybrid_score * 100)|round(1) }}%;"></div>
+                                    </div>
+                                </div>
                             </td>
 
                             <td>
@@ -213,7 +294,7 @@
                                 {% endif %}
                             </td>
 
-                            <td class="table-date">
+                            <td class="table-date tabular-nums">
                                 {{ item.created_at[:16] if item.created_at else 'Recent' }}
                             </td>
 
@@ -227,35 +308,25 @@
                         </tr>
                         {% endfor %}
                     </tbody>
-
                 </table>
-
             </div>
-
         {% else %}
-
-            <!-- EMPTY STATE -->
             <div class="dashboard-empty-card">
-
                 <div class="empty-icon">
-                    🚀
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
                 </div>
-
                 <h3>No Analyses Yet</h3>
-
                 <p>
-                    You haven't run any project similarity checks yet. Test your final-year
-                    project idea against the repository to check novelty and receive innovation recommendations!
+                    You haven't run any project similarity checks yet. Test your project idea
+                    against the repository to evaluate novelty and view AI recommendations.
                 </p>
-
-                <a href="{{ url_for('similarity') }}" class="btn btn-primary" style="margin-top: 16px;">
-                    ✦ Run Your First Analysis
+                <a href="{{ url_for('similarity') }}" class="btn btn-primary">
+                    Run Your First Analysis →
                 </a>
-
             </div>
-
         {% endif %}
-
     </section>
 
 </div>

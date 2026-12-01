@@ -1,368 +1,159 @@
 {% extends "base.html" %}
 
 {% block title %}Industry Suggestions | Project Discovery AI{% endblock %}
+{% block page_context %}Ecosystem · Industry Suggestions{% endblock %}
 
 {% block content %}
 
 <div class="industries-page">
 
-    <!-- =====================================================
-         HERO
-         ===================================================== -->
-
+    <!-- HERO -->
     <section class="industries-hero">
-
         <div>
-
             <div class="results-eyebrow">
-                ✦ INDUSTRY OPPORTUNITY EXPLORER
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/>
+                </svg>
+                Industry Opportunity Explorer
             </div>
 
-            <h1>
-                Explore
-                <span>Industry Opportunities</span>
-            </h1>
+            <h1>Explore <span>Industry Opportunities</span></h1>
 
             <p>
-                Discover industry domains, practical opportunities,
-                and project use cases that can help you turn academic
-                ideas into meaningful real-world solutions.
+                Discover active industry sectors, practical engineering opportunities, and
+                real-world use cases to align your academic project with market demand.
             </p>
-
         </div>
 
-        <a
-            href="{{ url_for('views.repository') }}"
-            class="btn btn-secondary"
-        >
+        <a href="{{ url_for('views.repository') }}" class="btn btn-secondary">
             Explore Projects →
         </a>
-
     </section>
 
-
-    <!-- =====================================================
-         INTRO STATS
-         ===================================================== -->
-
+    <!-- INTRO STATS -->
     <section class="industry-stats">
-
         <div class="industry-stat-card">
-
             <div class="industry-stat-icon">
-                🏢
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/>
+                </svg>
             </div>
-
             <div>
-
-                <span>
-                    INDUSTRIES
-                </span>
-
-                <strong>
-                    {{ industries|length }}
-                </strong>
-
+                <span>INDUSTRIES</span>
+                <strong class="tabular-nums">{{ industries|length }}</strong>
             </div>
-
         </div>
 
-
         <div class="industry-stat-card">
-
-            <div class="industry-stat-icon">
-                💡
+            <div class="industry-stat-icon" style="background: var(--secondary-soft); color: var(--secondary);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
             </div>
-
             <div>
-
-                <span>
-                    FOCUS
-                </span>
-
-                <strong>
-                    Innovation
-                </strong>
-
+                <span>FOCUS</span>
+                <strong>Innovation</strong>
             </div>
-
         </div>
 
-
         <div class="industry-stat-card">
-
             <div class="industry-stat-icon">
-                🚀
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg>
             </div>
-
             <div>
-
-                <span>
-                    PURPOSE
-                </span>
-
-                <strong>
-                    Build Solutions
-                </strong>
-
+                <span>PURPOSE</span>
+                <strong>Build Solutions</strong>
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         INDUSTRY LIST
-         ===================================================== -->
-
+    <!-- INDUSTRY LIST -->
     {% if industries %}
-
         <section class="industry-section">
-
-            <div class="industry-section-header">
-
+            <div class="section-heading-row">
                 <div>
-
-                    <span class="small-eyebrow">
-                        INDUSTRY LANDSCAPE
-                    </span>
-
-                    <h2>
-                        Explore Industry Areas
-                    </h2>
-
-                    <p>
-                        Review domains and opportunities that can
-                        inspire potential academic project directions.
-                    </p>
-
+                    <span class="small-eyebrow eyebrow-cyan">Industry Landscape</span>
+                    <h2>Explore Industry Areas</h2>
+                    <p>Review domains, emerging opportunities, and concrete project directions.</p>
                 </div>
-
             </div>
-
 
             <div class="industry-grid">
-
                 {% for industry in industries %}
-
-                    <article class="industry-explorer-card">
-
-
-                        <!-- CARD HEADER -->
-
-                        <div class="industry-card-header">
-
-                            <div class="industry-card-icon">
-                                🏢
-                            </div>
-
-                            <span class="industry-card-number">
-                                {{ "%02d"|format(loop.index) }}
-                            </span>
-
+                <article class="industry-explorer-card">
+                    <div class="industry-card-header">
+                        <div class="industry-card-icon">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/>
+                            </svg>
                         </div>
+                        <span class="industry-card-number">{{ "%02d"|format(loop.index) }}</span>
+                    </div>
 
+                    <h2>{{ industry["name"] }}</h2>
+                    <p class="industry-description">{{ industry["description"] }}</p>
 
-                        <h2>
-                            {{ industry["name"] }}
-                        </h2>
-
-
-                        <p class="industry-description">
-                            {{ industry["description"] }}
-                        </p>
-
-
-                        <!-- DOMAINS -->
-
-                        <div class="industry-detail">
-
-                            <div class="industry-detail-heading">
-
-                                <span class="detail-icon">
-                                    ◈
-                                </span>
-
-                                <strong>
-                                    Relevant Domains
-                                </strong>
-
-                            </div>
-
-                            <p>
-                                {{ industry["domains"] }}
-                            </p>
-
+                    <div class="industry-detail">
+                        <div class="industry-detail-heading">
+                            <strong>Relevant Domains</strong>
                         </div>
+                        <p>{{ industry["domains"] }}</p>
+                    </div>
 
-
-                        <!-- OPPORTUNITIES -->
-
-                        <div class="industry-detail">
-
-                            <div class="industry-detail-heading">
-
-                                <span class="detail-icon">
-                                    ✦
-                                </span>
-
-                                <strong>
-                                    Opportunities
-                                </strong>
-
-                            </div>
-
-                            <p>
-                                {{ industry["opportunities"] }}
-                            </p>
-
+                    <div class="industry-detail">
+                        <div class="industry-detail-heading">
+                            <strong>Opportunities</strong>
                         </div>
+                        <p>{{ industry["opportunities"] }}</p>
+                    </div>
 
-
-                        <!-- USE CASES -->
-
-                        <div class="industry-detail">
-
-                            <div class="industry-detail-heading">
-
-                                <span class="detail-icon">
-                                    ⚙
-                                </span>
-
-                                <strong>
-                                    Project Use Cases
-                                </strong>
-
-                            </div>
-
-                            <p>
-                                {{ industry["use_cases"] }}
-                            </p>
-
+                    <div class="industry-detail">
+                        <div class="industry-detail-heading">
+                            <strong>Project Use Cases</strong>
                         </div>
+                        <p>{{ industry["use_cases"] }}</p>
+                    </div>
 
-
-                        <!-- CARD FOOTER -->
-
-                        <div class="industry-card-footer">
-
-                            <span>
-                                Explore this direction
-                            </span>
-
-                            <a
-                                href="{{ url_for('views.repository') }}"
-                            >
-                                View Projects →
-                            </a>
-
-                        </div>
-
-                    </article>
-
+                    <div class="industry-card-footer">
+                        <span>Explore this direction</span>
+                        <a href="{{ url_for('views.repository') }}">View Projects →</a>
+                    </div>
+                </article>
                 {% endfor %}
-
             </div>
-
         </section>
-
     {% else %}
-
-        <!-- =================================================
-             EMPTY STATE
-             ================================================= -->
-
         <section class="industry-empty-state">
-
             <div class="industry-empty-icon">
-                🏢
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/>
+                </svg>
             </div>
-
-            <span class="small-eyebrow">
-                INDUSTRY DATA
-            </span>
-
-            <h2>
-                No Industry Suggestions Available
-            </h2>
-
-            <p>
-                Industry opportunities will appear here once
-                they are added to the platform.
-            </p>
-
-            <a
-                href="/"
-                class="btn btn-primary"
-            >
-                ← Back to Home
-            </a>
-
+            <span class="small-eyebrow">Industry Data</span>
+            <h2>No Industry Suggestions Available</h2>
+            <p>Industry opportunities will appear here once they are added to the platform.</p>
+            <a href="/" class="btn btn-primary">← Back to Home</a>
         </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         PROJECT DISCOVERY CTA
-         ===================================================== -->
-
+    <!-- PROJECT DISCOVERY CTA -->
     <section class="industry-discovery-cta">
-
         <div>
-
-            <span class="small-eyebrow">
-                READY TO EXPLORE?
-            </span>
-
-            <h2>
-                Connect industry needs with project ideas.
-            </h2>
-
-            <p>
-                Explore existing projects, check similarity,
-                and use industry opportunities as inspiration
-                for your next academic project.
-            </p>
-
+            <span class="small-eyebrow">Ready to Explore?</span>
+            <h2>Connect industry needs with project ideas.</h2>
+            <p>Explore existing projects, benchmark similarity, and align your proposal with industry needs.</p>
         </div>
-
 
         <div class="industry-cta-actions">
-
-            <a
-                href="{{ url_for('views.repository') }}"
-                class="btn btn-primary"
-            >
-                Project Repository
-            </a>
-
-            <a
-                href="/similarity"
-                class="btn btn-secondary"
-            >
-                Check Similarity
-            </a>
-
+            <a href="{{ url_for('views.repository') }}" class="btn btn-primary">Project Repository</a>
+            <a href="/similarity" class="btn btn-secondary">Check Similarity</a>
         </div>
-
     </section>
 
-
-    <!-- =====================================================
-         BACK
-         ===================================================== -->
-
     <div class="industry-bottom-action">
-
-        <a
-            href="/"
-            class="btn btn-secondary"
-        >
-            ← Back to Home
-        </a>
-
+        <a href="/" class="btn btn-secondary">← Back to Home</a>
     </div>
 
 </div>
